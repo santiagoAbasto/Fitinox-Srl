@@ -137,6 +137,10 @@ class ClientPortalAccessTest extends TestCase
             ->assertSee('RM-001')
             ->assertSeeInOrder(['Cod', 'Calidad', 'ø Tubo', 'Rosca 1', 'Marca', 'Precio'])
             ->assertSee('Agregar RM-001 al carrito');
+
+        $this->get('/productos/recto-macho')
+            ->assertOk()
+            ->assertSeeInOrder(['Código', 'Calidad', 'ø Tubo', 'Rosca 1', 'Marca']);
     }
 
     private function variant(): ProductVariant

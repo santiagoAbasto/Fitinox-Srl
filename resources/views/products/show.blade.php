@@ -47,12 +47,14 @@
             <div @class(['max-w-full', 'overflow-x-auto' => $requiresHorizontalScroll])>
                 <table class="product-variants-table w-full text-[16px] leading-[24px] text-[#35363a] min-[768px]:table-auto" style="--variant-columns: 2; min-width: {{ $requiresHorizontalScroll ? max(980, 330 + ($characteristicColumns->count() * 150)) : 0 }}px">
                     <thead><tr class="h-[50px] border-b border-[#dedfe0] text-left text-[16px] font-semibold text-fitinox">
+                        <th class="w-[220px] px-[12px]">Código</th>
                         @foreach($characteristicColumns as $column)<th class="px-[12px]">{{ $column['label'] }}</th>@endforeach
-                        <th class="w-[220px] px-[12px] text-right">Código</th><th class="w-[132px]"></th>
+                        <th class="w-[132px]"></th>
                     </tr></thead>
                     <tbody>@foreach($chunk as $variant)<tr class="border border-[#dedfe0] bg-white min-[768px]:h-[50px] min-[768px]:border-x-0 min-[768px]:border-t-0 min-[768px]:odd:bg-[#f5f5f5]">
+                        <td data-label="Código" class="variant-cell min-[768px]:whitespace-nowrap min-[768px]:px-[12px]">{{ $variant->code }}</td>
                         @foreach($characteristicColumns as $column)<td data-label="{{ $column['label'] }}" class="variant-cell min-[768px]:px-[12px]">{{ $variant->characteristicValue($column['key']) ?: '—' }}</td>@endforeach
-                        <td data-label="Código" class="variant-cell min-[768px]:whitespace-nowrap min-[768px]:px-[12px] min-[768px]:text-right">{{ $variant->code }}</td><td class="variant-action min-[768px]:pr-[12px] min-[768px]:text-right"><a href="{{ route('quote.index', ['variant' => $variant->id, 'quantity' => 1]) }}" class="inline-flex min-h-11 w-full items-center justify-center rounded-[7px] border border-fitinox px-5 text-[13px] font-medium tracking-[.03em] text-fitinox transition hover:bg-[#edf3f7] min-[768px]:h-[36px] min-[768px]:min-h-0 min-[768px]:w-[108px]">CONSULTAR</a></td>
+                        <td class="variant-action min-[768px]:pr-[12px] min-[768px]:text-right"><a href="{{ route('quote.index', ['variant' => $variant->id, 'quantity' => 1]) }}" class="inline-flex min-h-11 w-full items-center justify-center rounded-[7px] border border-fitinox px-5 text-[13px] font-medium tracking-[.03em] text-fitinox transition hover:bg-[#edf3f7] min-[768px]:h-[36px] min-[768px]:min-h-0 min-[768px]:w-[108px]">CONSULTAR</a></td>
                     </tr>@endforeach</tbody>
                 </table>
             </div>
