@@ -93,6 +93,40 @@ class ClientPortalAccessTest extends TestCase
         $this->get('/clientes/productos')->assertOk();
     }
 
+    public function test_logged_in_administrator_is_sent_to_the_admin_panel_not_the_public_home_when_opening_login_url(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+
+        $this->actingAs($admin)
+            ->get('/admin/login')
+            ->assertRedirect('/admin');
+    }
+
+    public function test_private_catalog_follows_the_category_product_and_variant_flow(): void
+    {
+        $client = User::factory()->create(['role' => 'client', 'is_active' => true, 'discount_percent' => 2]);
+        $parent = Category::create(['name' => 'Accesorios', 'slug' => 'accesorios', 'is_active' => true]);
+        $category = Category::create(['parent_id' => $parent->id, 'name' => 'Conectores', 'slug' => 'conectores', 'is_active' => true]);
+        $product = Product::create(['category_id' => $category->id, 'name' => 'Recto macho', 'slug' => 'recto-macho', 'is_active' => true]);
+        ProductVariant::create(['product_id' => $product->id, 'code' => 'RM-001', 'list_price' => 100, 'is_active' => true]);
+
+        $this->actingAs($client, 'client')
+            ->get('/clientes/productos')
+            ->assertOk()
+            ->assertSee('Accesorios');
+
+        $this->actingAs($client, 'client')
+            ->get('/clientes/productos/categoria/conectores')
+            ->assertOk()
+            ->assertSee('Recto macho');
+
+        $this->actingAs($client, 'client')
+            ->get('/clientes/productos/recto-macho')
+            ->assertOk()
+            ->assertSee('RM-001')
+            ->assertSee('Agregar RM-001 al carrito');
+    }
+
     private function variant(): ProductVariant
     {
         $category = Category::create(['name' => 'Clientes', 'slug' => 'clientes', 'is_active' => true]);

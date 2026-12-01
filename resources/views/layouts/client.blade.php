@@ -15,7 +15,7 @@
             <button type="button" data-private-public-link class="absolute top-[19px] left-0 cursor-pointer min-[1224px]:top-[26px]" aria-label="Ir al sitio público"><img src="/storage/figma/header-footer/header-logo.png" alt="Fitinox" class="h-auto w-[180px] object-contain sm:w-[220px] min-[1224px]:h-[47px] min-[1224px]:w-[259.532px]"></button>
             <div class="client-header-actions {{ app()->getLocale() === 'en' ? 'client-header-actions--en' : '' }} hidden min-[1224px]:absolute min-[1224px]:top-[32px] min-[1224px]:left-[525.502px] min-[1224px]:flex min-[1224px]:h-[36px] min-[1224px]:items-center">
                 <nav aria-label="Zona Clientes" class="flex items-center gap-[14px] whitespace-nowrap text-center text-[14px] leading-[21px] text-[#35363a]">
-                    <a href="{{ route('client.products') }}" class="transition hover:text-[#1954b7] {{ request()->routeIs('client.products') ? 'font-bold' : 'font-normal' }}">Productos</a>
+                    <a href="{{ route('client.products') }}" class="transition hover:text-[#1954b7] {{ request()->routeIs('client.products*') ? 'font-bold' : 'font-normal' }}">Productos</a>
                     <a href="{{ route('client.cart') }}" class="transition hover:text-[#1954b7] {{ request()->routeIs('client.cart') ? 'font-bold' : 'font-normal' }}">Carrito</a>
                     @if($client->can_view_price_lists)<a href="{{ route('client.price-list') }}" class="transition hover:text-[#1954b7] {{ request()->routeIs('client.price-list*') ? 'font-bold' : 'font-normal' }}">Lista de precios</a>@endif
                     <a href="{{ route('client.orders') }}" class="transition hover:text-[#1954b7] {{ request()->routeIs('client.orders*') ? 'font-bold' : 'font-normal' }}">Histórico de pedidos</a>
@@ -38,7 +38,7 @@
         <div class="mt-5 border-b border-[#e7ecef] pb-4"><span class="block truncate text-[14px] font-semibold text-[#132b3b]">{{ $client->name }}</span><span class="mt-1 block truncate text-[12px] text-[#758189]">{{ $client->email }}</span></div>
         <nav class="mt-3 flex flex-col" aria-label="Navegación de clientes">
             <a href="{{ route('client.dashboard') }}" class="flex min-h-11 items-center border-b border-[#e7ecef] py-3 text-[15px] {{ request()->routeIs('client.dashboard') ? 'font-semibold text-[#1954b7]' : '' }}">Inicio</a>
-            <a href="{{ route('client.products') }}" class="flex min-h-11 items-center border-b border-[#e7ecef] py-3 text-[15px] {{ request()->routeIs('client.products') ? 'font-semibold text-[#1954b7]' : '' }}">Productos</a>
+            <a href="{{ route('client.products') }}" class="flex min-h-11 items-center border-b border-[#e7ecef] py-3 text-[15px] {{ request()->routeIs('client.products*') ? 'font-semibold text-[#1954b7]' : '' }}">Productos</a>
             <a href="{{ route('client.cart') }}" class="flex min-h-11 items-center border-b border-[#e7ecef] py-3 text-[15px] {{ request()->routeIs('client.cart') ? 'font-semibold text-[#1954b7]' : '' }}">Carrito</a>
             @if($client->can_view_price_lists)<a href="{{ route('client.price-list') }}" class="flex min-h-11 items-center border-b border-[#e7ecef] py-3 text-[15px] {{ request()->routeIs('client.price-list*') ? 'font-semibold text-[#1954b7]' : '' }}">Lista de precios</a>@endif
             <a href="{{ route('client.orders') }}" class="flex min-h-11 items-center border-b border-[#e7ecef] py-3 text-[15px] {{ request()->routeIs('client.orders*') ? 'font-semibold text-[#1954b7]' : '' }}">Histórico de pedidos</a>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ClientOrder;
 use App\Models\ClientPriceList;
 use App\Models\Category;
+use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Services\DeepLTranslationService;
 use App\Mail\ClientOrderMail;
@@ -34,27 +35,66 @@ class ClientPortalController extends Controller
     public function products(Request $request)
     {
         $client = $this->client($request);
-        $variants = ProductVariant::query()
-            ->where('is_active', true)
-            ->whereHas('product', fn ($product) => $product->where('is_active', true)->whereHas('category', fn ($category) => $category->where('is_active', true)))
-            ->with(['product.category'])
-            ->when($request->filled('q'), function ($query) use ($request) {
-                $term = trim((string) $request->string('q'));
-                $query->where(function ($q) use ($term) {
-                    $q->where('code', 'like', "%{$term}%")
-                        ->orWhereHas('product', fn ($product) => $product->where('name', 'like', "%{$term}%"));
-                });
-            })
-            ->when($request->filled('category'), fn ($query) => $query->whereHas('product', fn ($product) => $product->where('category_id', $request->integer('category'))))
-            ->orderBy('code')
-            ->paginate(50)
-            ->withQueryString();
-
         return view('client.products', [
             'client' => $client,
-            'variants' => $variants,
-            'categories' => Category::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
-            'query' => $request->only(['q', 'category']),
+            'categories' => Category::query()
+                ->where('is_active', true)
+                ->whereNull('parent_id')
+                ->orderBy('sort_order')
+                ->get(),
+            'searchResults' => $this->searchProducts((string) $request->string('q')),
+            'searchTerm' => trim((string) $request->string('q')),
+            'cartCount' => $this->cartCount($request),
+        ]);
+    }
+
+    public function category(Request $request, Category $category)
+    {
+        abort_unless($category->is_active, 404);
+        $client = $this->client($request);
+        $category->loadMissing(['parent.parent']);
+
+        $activeCategoryIds = [];
+        $activeCategory = $category;
+        while ($activeCategory) {
+            $activeCategoryIds[] = $activeCategory->id;
+            $activeCategory = $activeCategory->parent;
+        }
+
+        $categoryIds = [$category->id, ...$this->descendantIds($category)];
+        $categoryPositions = array_flip($categoryIds);
+
+        return view('client.category', [
+            'client' => $client,
+            'category' => $category,
+            'categories' => Category::query()->where('is_active', true)->whereNull('parent_id')
+                ->with(['children' => fn ($query) => $query->where('is_active', true)
+                    ->with(['children' => fn ($children) => $children->where('is_active', true)])])
+                ->orderBy('sort_order')->get(),
+            'activeCategoryIds' => $activeCategoryIds,
+            'childCategories' => Category::query()->where('is_active', true)->where('parent_id', $category->id)
+                ->orderBy('sort_order')->get(),
+            'products' => Product::query()->with('category')->where('is_active', true)
+                ->whereIn('category_id', $categoryIds)
+                ->orderBy('category_id')->orderBy('sort_order')->orderBy('id')->get()
+                ->sortBy(fn (Product $product) => [$categoryPositions[$product->category_id] ?? PHP_INT_MAX, $product->sort_order, $product->id])
+                ->values(),
+            'cartCount' => $this->cartCount($request),
+        ]);
+    }
+
+    public function showProduct(Request $request, Product $product)
+    {
+        abort_unless($product->is_active && $product->category?->is_active, 404);
+        $client = $this->client($request);
+        $product->load(['category', 'variants' => fn ($query) => $query->where('is_active', true)]);
+
+        return view('client.product', [
+            'client' => $client,
+            'product' => $product,
+            'characteristicColumns' => collect($product->variantCharacteristicColumns()),
+            'related' => $product->relatedProducts()->with('category')->where('is_active', true)
+                ->whereHas('category', fn ($query) => $query->where('is_active', true))->get(),
             'cartCount' => $this->cartCount($request),
         ]);
     }
@@ -272,6 +312,34 @@ class ClientPortalController extends Controller
     }
 
     private function cartCount(Request $request): int { return array_sum($request->session()->get('fitinox_client_cart', [])); }
+
+    private function descendantIds(Category $category): array
+    {
+        $ids = [];
+        $pending = [$category->id];
+        while ($pending) {
+            $children = Category::query()->whereIn('parent_id', $pending)->orderBy('sort_order')->pluck('id')->all();
+            $pending = array_values(array_diff($children, $ids));
+            $ids = array_values(array_unique(array_merge($ids, $pending)));
+        }
+
+        return $ids;
+    }
+
+    private function searchProducts(string $term)
+    {
+        $term = trim($term);
+        if ($term === '') return collect();
+
+        return Product::query()->with('category')->where('is_active', true)
+            ->whereHas('category', fn ($category) => $category->where('is_active', true))
+            ->where(function ($query) use ($term) {
+                $query->where('name', 'like', "%{$term}%")
+                    ->orWhere('sku', 'like', "%{$term}%")
+                    ->orWhereHas('variants', fn ($variants) => $variants->where('is_active', true)->where('code', 'like', "%{$term}%"));
+            })
+            ->orderBy('sort_order')->orderBy('name')->get();
+    }
 
     /**
      * Los PDF se renderizan directamente con Dompdf y no atraviesan el

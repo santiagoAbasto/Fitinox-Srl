@@ -17,7 +17,7 @@ function Switch({ checked, onChange, label, description }: { checked: boolean; o
 }
 
 export default function Index({ categories, parentOptions, nextOrder, productsBanner }: { categories: any[]; parentOptions: any[]; nextOrder: string; productsBanner?: string }) {
-    const form = useForm<any>({ parent_id: '', name: '', description: '', image_file: null, is_featured: false, is_active: true, sort_order: nextOrder });
+    const form = useForm<any>({ parent_id: '', name: '', image_file: null, is_featured: false, is_active: true, sort_order: nextOrder });
     const bannerForm = useForm<any>({ image_file: null });
     const [preview, setPreview] = useState('');
     const [bannerPreview, setBannerPreview] = useState('');
@@ -80,7 +80,6 @@ export default function Index({ categories, parentOptions, nextOrder, productsBa
                         <label><span className={label}>Nombre de la categoría</span><input className={field} value={form.data.name} onChange={event => form.setData('name', event.target.value)} required/></label>
                         <label><span className={label}>Orden</span><input type="text" maxLength={3} className={`${field} uppercase`} value={form.data.sort_order} onChange={event => form.setData('sort_order', event.target.value.toUpperCase().replace(/[^A-Z]/g, ''))}/><small className="mt-1.5 block text-[10px] text-[#7b878e]">A, AA, AB… AZ, B, BA…</small></label>
                     </div>
-                    <label><span className={label}>Descripción</span><textarea rows={4} className={`${field} py-3`} value={form.data.description} onChange={event => form.setData('description', event.target.value)} placeholder="Descripción breve para administración y SEO."/></label>
                     <div className={`grid gap-3 ${isMainCategory ? 'md:grid-cols-2' : ''}`}>
                         <Switch checked={form.data.is_active} onChange={value => form.setData('is_active', value)} label="Visible en la web" description="Si se desactiva, la categoría y sus productos dejan de publicarse."/>
                         {isMainCategory && <Switch checked={form.data.is_featured} onChange={value => form.setData('is_featured', value)} label="Destacada en Home" description="Muestra esta categoría dentro del bloque de productos de la página principal."/>}

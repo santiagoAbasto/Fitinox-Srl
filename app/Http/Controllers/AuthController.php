@@ -10,6 +10,10 @@ class AuthController extends Controller
 {
     public function create()
     {
+        if (Auth::guard('web')->check()) {
+            return redirect()->route('admin.dashboard');
+        }
+
         return view('auth.login');
     }
 

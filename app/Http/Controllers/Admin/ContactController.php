@@ -40,6 +40,9 @@ class ContactController extends Controller
         $data = $request->validate([
             'contact_address' => ['required', 'string', 'max:500'],
             'contact_email' => ['required', 'email', 'max:180'],
+            'email_quality' => ['required', 'email', 'max:180'],
+            'email_warehouse' => ['required', 'email', 'max:180'],
+            'email_admin' => ['required', 'email', 'max:180'],
             'contact_phone_numbers' => ['required', 'string', 'max:2000', function ($attribute, $value, $fail) {
                 if (count($this->toContactList($value)) === 0) {
                     $fail('Ingresá al menos un teléfono.');
@@ -63,6 +66,9 @@ class ContactController extends Controller
         $settings = [
             'contact_address' => ['value' => $data['contact_address'], 'type' => 'text'],
             'contact_email' => ['value' => $data['contact_email'], 'type' => 'text'],
+            'email_quality' => ['value' => $data['email_quality'], 'type' => 'text'],
+            'email_warehouse' => ['value' => $data['email_warehouse'], 'type' => 'text'],
+            'email_admin' => ['value' => $data['email_admin'], 'type' => 'text'],
             'contact_phone_numbers' => ['value' => json_encode($phones), 'type' => 'json'],
             'contact_whatsapp_numbers' => ['value' => json_encode($whatsapps), 'type' => 'json'],
             'contact_latitude' => ['value' => $data['contact_latitude'], 'type' => 'text'],

@@ -100,7 +100,6 @@ class CategoryController extends Controller
         $data = $request->validate([
             'parent_id' => ['nullable', 'integer', 'exists:categories,id'],
             'name' => ['required', 'max:160'],
-            'description' => ['nullable'],
             'image_file' => [$requiresImage ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'is_featured' => ['boolean'],
             'is_active' => ['boolean'],

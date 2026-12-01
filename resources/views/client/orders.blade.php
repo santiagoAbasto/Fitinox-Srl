@@ -46,17 +46,17 @@
     @if($orders->hasPages())
         <nav aria-label="Paginación de pedidos" class="mt-[32px] flex items-center justify-end gap-2">
             @if($orders->onFirstPage())
-                <span aria-hidden="true" class="grid size-[40px] place-items-center rounded-[10px] border border-[#dedfe0] text-[#a4afb4]">‹</span>
+                <span aria-hidden="true" class="grid size-[40px] place-items-center rounded-[10px] border border-[#dedfe0] text-[#a4afb4]"><svg class="size-4" viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             @else
-                <a href="{{ $orders->previousPageUrl() }}" class="grid size-[40px] place-items-center rounded-[10px] border border-[#dedfe0] text-[22px] text-[#132b3b] transition hover:border-[#1954b7] hover:text-[#1954b7]" aria-label="Página anterior">‹</a>
+                <a href="{{ $orders->previousPageUrl() }}" class="grid size-[40px] place-items-center rounded-[10px] border border-[#dedfe0] text-[#132b3b] transition hover:border-[#1954b7] hover:text-[#1954b7]" aria-label="Página anterior"><svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             @endif
             @foreach($orders->getUrlRange(max(1, $orders->currentPage() - 2), min($orders->lastPage(), $orders->currentPage() + 2)) as $page => $url)
                 <a href="{{ $url }}" @class(['grid size-[40px] place-items-center rounded-[10px] border text-[14px] font-semibold transition', 'border-[#132b3b] bg-[#132b3b] text-white shadow-[0_8px_18px_rgba(19,43,59,.16)]' => $page === $orders->currentPage(), 'border-[#dedfe0] text-[#65747c] hover:border-[#1954b7] hover:text-[#1954b7]' => $page !== $orders->currentPage()])>{{ $page }}</a>
             @endforeach
             @if($orders->hasMorePages())
-                <a href="{{ $orders->nextPageUrl() }}" class="grid size-[40px] place-items-center rounded-[10px] border border-[#dedfe0] text-[22px] text-[#132b3b] transition hover:border-[#1954b7] hover:text-[#1954b7]" aria-label="Página siguiente">›</a>
+                <a href="{{ $orders->nextPageUrl() }}" class="grid size-[40px] place-items-center rounded-[10px] border border-[#dedfe0] text-[#132b3b] transition hover:border-[#1954b7] hover:text-[#1954b7]" aria-label="Página siguiente"><svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             @else
-                <span aria-hidden="true" class="grid size-[40px] place-items-center rounded-[10px] border border-[#dedfe0] text-[#a4afb4]">›</span>
+                <span aria-hidden="true" class="grid size-[40px] place-items-center rounded-[10px] border border-[#dedfe0] text-[#a4afb4]"><svg class="size-4" viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             @endif
         </nav>
     @endif

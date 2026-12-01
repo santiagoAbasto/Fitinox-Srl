@@ -27,7 +27,6 @@ class HomeController extends Controller
             'hero_image_file' => ['nullable', 'image', 'max:8192'],
             'header_logo' => ['nullable', 'max:255'],
             'header_logo_file' => ['nullable', 'image', 'max:4096'],
-            'hero_button_label' => ['required', 'max:60'],
             'nav_about' => ['required', 'max:40'],
             'nav_products' => ['required', 'max:40'],
             'nav_downloads' => ['required', 'max:40'],
@@ -51,17 +50,8 @@ class HomeController extends Controller
             'industry_image_file' => ['nullable', 'image', 'max:8192'],
             'industry_text' => ['required'],
             'industry_button_label' => ['required', 'max:60'],
-            'newsletter_title' => ['required', 'max:150'],
-            'social_title' => ['required', 'max:100'],
             'client_label' => ['required', 'max:40'],
             'copyright' => ['required', 'max:255'],
-            'address' => ['required'],
-            'email_sales' => ['required', 'email'],
-            'email_quality' => ['required', 'email'],
-            'email_warehouse' => ['required', 'email'],
-            'email_admin' => ['required', 'email'],
-            'phone' => ['required'],
-            'whatsapp' => ['required'],
         ]);
 
         $page = Page::where('slug', 'inicio')->firstOrFail();
@@ -73,8 +63,7 @@ class HomeController extends Controller
         $data['about_body'] = $sanitizer->sanitize($data['about_body']);
         $data['industry_text'] = $sanitizer->sanitize($data['industry_text']);
         $sections = array_merge($page->sections ?? [], collect($data)->except([
-            'hero_title', 'hero_image', 'about_body', 'address', 'email_sales', 'email_quality',
-            'email_warehouse', 'email_admin', 'phone', 'whatsapp', 'copyright',
+            'hero_title', 'hero_image', 'about_body', 'copyright',
             'hero_image_file', 'header_logo_file', 'about_image_file', 'industry_image_file',
         ])->all());
 
@@ -85,9 +74,7 @@ class HomeController extends Controller
             'sections' => $sections,
         ]);
 
-        foreach (['address', 'email_sales', 'email_quality', 'email_warehouse', 'email_admin', 'phone', 'whatsapp', 'copyright'] as $key) {
-            Setting::updateOrCreate(['key' => $key], ['value' => $data[$key], 'group' => 'contact']);
-        }
+        Setting::updateOrCreate(['key' => 'copyright'], ['value' => $data['copyright'], 'group' => 'general']);
 
         return back()->with('success', 'La Home fue actualizada correctamente.');
     }

@@ -62,9 +62,9 @@ Route::post('/newsletter/suscribir', [NewsletterController::class, 'subscribe'])
 Route::get('/newsletter/baja/{subscriber}', [NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
 Route::post('/clientes/registro', [ClientRegistrationController::class, 'store'])->middleware('throttle:registration')->name('client.register');
 Route::post('/salir', [AuthController::class, 'destroy'])->middleware('auth')->name('logout');
-Route::middleware('guest')->group(function () {
-    Route::get('/admin/login', [AuthController::class, 'create'])->name('login');
-});
+// No usamos el middleware `guest` aquí: su redirección por defecto apunta a
+// la ruta pública `home`. El controlador conoce el destino administrativo.
+Route::get('/admin/login', [AuthController::class, 'create'])->name('login');
 // El modal público de Clientes también usa este endpoint. No puede vivir
 // dentro de `guest`: una sesión administrativa previa debe poder reemplazarse
 // al ingresar con una cuenta cliente.
@@ -145,6 +145,8 @@ Route::middleware(['auth:client', 'client'])->prefix('clientes')->name('client.'
     Route::post('/salir', [AuthController::class, 'destroyClient'])->name('logout');
     Route::get('/', [ClientPortalController::class, 'dashboard'])->name('dashboard');
     Route::get('/productos', [ClientPortalController::class, 'products'])->name('products');
+    Route::get('/productos/categoria/{category:slug}', [ClientPortalController::class, 'category'])->name('products.category');
+    Route::get('/productos/{product:slug}', [ClientPortalController::class, 'showProduct'])->name('products.show');
     Route::get('/lista-de-precios', [ClientPortalController::class, 'priceList'])->name('price-list');
     Route::get('/lista-de-precios/{clientPriceList}/ver', [ClientPortalController::class, 'viewPriceList'])->name('price-list.view');
     Route::get('/lista-de-precios/{clientPriceList}/contenido', [ClientPortalController::class, 'streamPriceList'])->name('price-list.stream');
