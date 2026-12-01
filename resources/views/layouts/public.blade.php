@@ -5,11 +5,11 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="analytics-enabled" content="{{ config('analytics.enabled') ? '1' : '0' }}">
     <meta name="posthog-key" content="{{ config('analytics.posthog.key') }}"><meta name="posthog-host" content="{{ config('analytics.posthog.host') }}"><meta name="posthog-recordings" content="{{ config('analytics.posthog.recordings') ? '1' : '0' }}">
-    <title>@yield('title', $settings['seo_title'] ?? 'Productos | Fitinox')</title>
-    <meta name="description" content="@yield('meta_description', $settings['seo_description'] ?? 'Componentes y soluciones Fitinox para conducción, instrumentación y control de fluidos.')">
+    <title>@yield('title', $settings['seo_title'] ?? 'Productos | FITTINOX')</title>
+    <meta name="description" content="@yield('meta_description', $settings['seo_description'] ?? 'Componentes y soluciones FITTINOX para conducción, instrumentación y control de fluidos.')">
     @php($pageKeywords = data_get($page ?? null, 'sections.seo_keywords'))
     @if(!empty($pageKeywords ?: ($settings['seo_keywords'] ?? null)))<meta name="keywords" content="{{ $pageKeywords ?: $settings['seo_keywords'] }}">@endif
-    <meta property="og:title" content="@yield('title', $settings['seo_title'] ?? 'Fitinox')">
+    <meta property="og:title" content="@yield('title', $settings['seo_title'] ?? 'FITTINOX')">
     <meta property="og:description" content="@yield('meta_description', $settings['seo_description'] ?? '')">
     @include('components.share-image-meta', ['settings' => $settings, 'fallbackImage' => data_get($page ?? null, 'sections.header_logo'), 'pageImage' => data_get($page ?? null, 'sections.seo_og_image')])
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
 <div data-mobile-nav-root>
 <header data-public-header class="sticky top-0 z-50 h-[80px] bg-white shadow-[0_4px_4px_rgba(0,0,0,.08)] min-[1224px]:h-[100px]">
     <div class="fitinox-shell relative flex h-full items-center">
-        <a href="/" class="shrink-0 min-[1224px]:absolute min-[1224px]:top-[26px] min-[1224px]:left-0"><img src="{{ Storage::url(data_get($page ?? null, 'sections.header_logo', 'figma/header-footer/header-logo.png')) }}" alt="Fitinox" class="h-auto w-[180px] object-contain sm:w-[220px] min-[1224px]:h-[47px] min-[1224px]:w-[263px]"></a>
+        <a href="/" class="shrink-0 min-[1224px]:absolute min-[1224px]:top-[26px] min-[1224px]:left-0"><img src="{{ Storage::url(data_get($page ?? null, 'sections.header_logo', 'figma/header-footer/header-logo.png')) }}" alt="FITTINOX" class="h-auto w-[180px] object-contain sm:w-[220px] min-[1224px]:h-[47px] min-[1224px]:w-[263px]"></a>
         <nav aria-label="{{ app()->getLocale() === 'en' ? 'Main navigation' : 'Navegación principal' }}" class="hidden items-center gap-[14px] text-[14px] leading-[1.5] text-[#35363a] min-[1224px]:absolute min-[1224px]:top-[38px] min-[1224px]:left-[302px] min-[1224px]:flex">
             @foreach($publicNav as [$label, $href, $route])<a href="{{ $href }}" class="{{ request()->routeIs($route) ? 'font-bold' : '' }}" @if(request()->routeIs($route)) aria-current="page" @endif>{{ $label }}</a>@endforeach
         </nav>
@@ -69,7 +69,7 @@
 <button type="button" data-mobile-nav-overlay aria-label="{{ app()->getLocale() === 'en' ? 'Close menu' : 'Cerrar menú' }}" class="mobile-nav-overlay" tabindex="-1"></button>
 <aside id="mobile-public-navigation" data-mobile-nav class="mobile-nav-panel" aria-hidden="true" aria-label="{{ app()->getLocale() === 'en' ? 'Main navigation' : 'Navegación principal' }}">
     <div class="flex items-center justify-between border-b border-[#dedfe0] pb-5">
-        <a href="/" aria-label="Ir al inicio"><img src="{{ Storage::url(data_get($page ?? null, 'sections.header_logo', 'figma/header-footer/header-logo.png')) }}" alt="Fitinox" class="h-auto w-[190px] object-contain"></a>
+        <a href="/" aria-label="Ir al inicio"><img src="{{ Storage::url(data_get($page ?? null, 'sections.header_logo', 'figma/header-footer/header-logo.png')) }}" alt="FITTINOX" class="h-auto w-[190px] object-contain"></a>
         <button type="button" data-mobile-nav-close aria-label="{{ app()->getLocale() === 'en' ? 'Close menu' : 'Cerrar menú' }}" class="mobile-nav-trigger grid place-items-center text-[32px] font-light leading-none">&times;</button>
     </div>
     <nav class="mt-5 flex flex-col" aria-label="Navegación móvil">
@@ -88,7 +88,7 @@
 <footer id="footer" data-reveal class="relative overflow-hidden bg-fitinox text-white xl:h-[415px]">
     <img src="/storage/figma/header-footer/footer-background.svg" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-fill">
     <div class="fitinox-shell relative grid gap-10 py-12 md:grid-cols-2 xl:h-[348px] xl:grid-cols-[262px_363px_310px_289px] xl:gap-0 xl:py-0">
-        <div class="xl:pt-[51px]"><img src="/storage/figma/header-footer/footer-logo-mask.png" class="mt-[3px] h-[41px] w-[225px] object-contain brightness-0 invert" alt="Fitinox"></div>
+        <div class="xl:pt-[51px]"><img src="/storage/figma/header-footer/footer-logo-mask.png" class="mt-[3px] h-[41px] w-[225px] object-contain brightness-0 invert" alt="FITTINOX"></div>
         <div class="xl:pt-[45px]"><h3 class="text-[20px] font-semibold">Secciones</h3><div class="mt-[25px] grid w-[288px] grid-cols-[168px_120px] text-[16px] leading-[2.3]"><div><a class="block" href="/nosotros">Nosotros</a><a class="block" href="/productos">Productos</a>@if($downloadsEnabled)<a class="block" href="/descargas">Descargas</a>@endif<a class="block" href="/calidad">Calidad</a></div><div><a class="block" href="/videos">Videos</a><a class="block" href="/distribuidores">Distribuidores</a><a class="block" href="/presupuesto">Presupuesto</a><a class="block" href="/contacto">Contacto</a></div></div></div>
         <div class="xl:pt-[45px]">
             <h3 class="text-[20px] font-semibold">Suscribite al Newsletter</h3>

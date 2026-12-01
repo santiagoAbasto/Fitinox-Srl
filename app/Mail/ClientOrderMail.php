@@ -17,7 +17,7 @@ class ClientOrderMail extends Mailable
 
     public function build(): self
     {
-        return $this->subject("Pedido {$this->order->number} | Fitinox")
+        return $this->subject("Pedido {$this->order->number} | FITTINOX")
             ->view('emails.client-order');
     }
 }

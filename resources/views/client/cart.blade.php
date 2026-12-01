@@ -44,9 +44,9 @@
                         </td>
                         <td class="border-b border-[#d8dcdd] px-3 py-0"><span class="block break-words leading-[22px]">{{ $variant->product->name }}</span></td>
                         <td class="border-b border-[#d8dcdd] px-3 py-0 text-center whitespace-nowrap">USD {{ number_format($item['list_price'], 2, ',', '.') }}</td>
-                        <td class="border-b border-[#d8dcdd] px-3 py-0 text-center whitespace-nowrap">{{ $item['discount'] ? '-'.rtrim(rtrim((string) $item['discount'], '0'), '.').'%' : '—' }}</td>
+                        <td class="border-b border-[#d8dcdd] px-3 py-0 text-center whitespace-nowrap">{{ $item['discount'] ? '-'.rtrim(rtrim(number_format((float) $item['discount'], 2, '.', ''), '0'), '.').'%' : '—' }}</td>
                         <td class="border-b border-[#d8dcdd] px-3 py-0 text-center whitespace-nowrap">USD {{ number_format($item['price'], 2, ',', '.') }}</td>
-                        <td class="border-b border-[#d8dcdd] px-3 py-0 text-center font-bold whitespace-nowrap">{{ $variant->physical_stock ?? 0 }}</td>
+                        <td class="border-b border-[#d8dcdd] px-3 py-0 text-center font-bold whitespace-nowrap">{{ number_format((float) ($variant->physical_stock ?? 0), 0, '', '') }}</td>
                         <td class="border-b border-[#d8dcdd] px-3 py-0 text-center leading-[20px]">
                             @if($variant->transit_stock)
                                 <strong class="block text-[16px] leading-[21px]">{{ $variant->transit_stock }}</strong>

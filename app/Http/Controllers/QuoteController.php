@@ -93,6 +93,6 @@ class QuoteController extends Controller
         $outbox->quote($quote);
         session()->forget('quote_cart');
 
-        return redirect()->route('quote.index')->with('success', 'Tu solicitud fue enviada correctamente. El equipo de Fitinox se pondrá en contacto.');
+        return redirect()->route('quote.index')->with('success', 'Tu solicitud fue enviada correctamente. El equipo de FITTINOX se pondrá en contacto.');
     }
 }

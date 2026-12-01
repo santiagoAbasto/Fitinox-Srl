@@ -76,7 +76,7 @@ export default function Edit({ page, settings }: { page: any, settings: Record<s
         about_title: s.about_title || '¿Quienes somos?', about_image: s.about_image || 'figma/about.png', about_image_file: null as File | null, about_body: page.content || '', about_button_label: s.about_button_label || 'MAS INFO', about_button_url: s.about_button_url || '/nosotros',
         featured_title: s.featured_title || 'Productos destacados',
         industry_title: s.industry_title || 'Oil & Gas', industry_image: s.industry_image || 'figma/oil-gas.png', industry_image_file: null as File | null, industry_text: s.industry_text || '', industry_button_label: s.industry_button_label || 'MAS INFO',
-        client_label: s.client_label || 'CLIENTES', copyright: settings.copyright || '© Copyright 2025 Fitinox S.R.L. Todos los derechos reservados',
+        client_label: s.client_label || 'CLIENTES', copyright: settings.copyright || '© Copyright 2025 FITTINOX S.R.L. Todos los derechos reservados',
     });
     const set = (key: keyof typeof form.data) => (value: string) => form.setData(key, value);
     return <AdminLayout title="Página de inicio"><Head title="Página de inicio | Fitinox"/>

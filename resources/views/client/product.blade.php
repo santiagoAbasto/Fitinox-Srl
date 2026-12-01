@@ -44,15 +44,16 @@
                 <tbody class="text-[14px] font-normal leading-[20px] text-[#262424]">
                     @forelse($product->variants as $variant)
                         @php($discount = (float) $client->discount_percent)
+                        @php($discountLabel = rtrim(rtrim(number_format($discount, 2, '.', ''), '0'), '.'))
                         @php($listPrice = (float) ($variant->list_price ?? $variant->final_price ?? 0))
                         @php($finalPrice = round($listPrice * (1 - ($discount / 100)), 2))
                         <tr class="h-[109px] bg-white odd:bg-[#f5f5f5]">
                             <td class="border-b border-[#d8dcdd] px-2 py-0 break-words">{{ $variant->code }}</td>
                             @foreach($characteristicColumns as $column)<td class="border-b border-[#d8dcdd] px-1 py-0 text-center break-words">{{ $variant->characteristicValue($column['key']) ?: '—' }}</td>@endforeach
                             <td class="border-b border-[#d8dcdd] px-1 py-0 text-center">USD {{ number_format($listPrice, 2, ',', '.') }}</td>
-                            <td class="border-b border-[#d8dcdd] px-1 py-0 text-center">{{ $discount ? '-'.rtrim(rtrim((string) $discount, '0'), '.').'%' : '—' }}</td>
+                            <td class="border-b border-[#d8dcdd] px-1 py-0 text-center">{{ $discount ? '-'.$discountLabel.'%' : '—' }}</td>
                             <td class="border-b border-[#d8dcdd] px-1 py-0 text-center">USD {{ number_format($finalPrice, 2, ',', '.') }}</td>
-                            <td class="border-b border-[#d8dcdd] px-1 py-0 text-center font-bold">{{ $variant->physical_stock ?? 0 }}</td>
+                            <td class="border-b border-[#d8dcdd] px-1 py-0 text-center font-bold">{{ number_format((float) ($variant->physical_stock ?? 0), 0, '', '') }}</td>
                             <td class="border-b border-[#d8dcdd] px-1 py-0 text-center whitespace-pre-line">{{ $variant->transit_stock ?: '—' }}</td>
                             <td class="border-b border-[#d8dcdd] px-1 py-0">
                                 <div data-quantity-control class="relative mx-auto h-[48px] w-[78px] rounded-[4px] border border-[#dedfe0] bg-white">

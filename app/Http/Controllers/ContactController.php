@@ -35,6 +35,6 @@ class ContactController extends Controller
             try { Mail::to($recipient)->send(new ContactMessageMail($message)); } catch (\Throwable $exception) { report($exception); }
         }
 
-        return back()->with('success', 'Tu mensaje fue enviado correctamente. El equipo de Fitinox se pondrá en contacto.');
+        return back()->with('success', 'Tu mensaje fue enviado correctamente. El equipo de FITTINOX se pondrá en contacto.');
     }
 }

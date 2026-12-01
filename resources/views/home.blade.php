@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
-@section('title', $page->seo_title ?: ($settings['seo_title'] ?? 'Fitinox | Componentes para sistemas de control de fluidos'))
-@section('meta_description', $page->seo_description ?: (($settings['seo_description'] ?? null) ?: 'Componentes y soluciones Fitinox para conducción, instrumentación y control de fluidos.'))
+@section('title', $page->seo_title ?: ($settings['seo_title'] ?? 'FITTINOX | Componentes para sistemas de control de fluidos'))
+@section('meta_description', $page->seo_description ?: (($settings['seo_description'] ?? null) ?: 'Componentes y soluciones FITTINOX para conducción, instrumentación y control de fluidos.'))
 
 @section('content')
     <section id="home-slider" class="home-hero relative overflow-hidden bg-fitinox">

@@ -1,5 +1,5 @@
 @extends('layouts.client')
-@section('title', 'Zona Clientes | Fitinox')
+@section('title', 'Zona Clientes | FITTINOX')
 @section('content')
 <section class="fitinox-content-1224 py-12 md:py-16">
     <div class="overflow-hidden rounded-[16px] bg-[#132b3b] px-7 py-9 text-white shadow-[0_24px_70px_rgba(19,43,59,.16)] md:px-12 md:py-12">

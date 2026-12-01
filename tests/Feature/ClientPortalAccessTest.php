@@ -33,15 +33,17 @@ class ClientPortalAccessTest extends TestCase
         $client = User::factory()->create([
             'role' => 'client',
             'is_active' => true,
-            'discount_percent' => 2,
+            'discount_percent' => 30,
         ]);
-        $variant = $this->variant();
+        $variant = $this->variant(['physical_stock' => 891]);
 
         $this->actingAs($client, 'client')
             ->withSession(['fitinox_client_cart' => [$variant->id => 1]])
             ->get('/clientes/carrito')
             ->assertOk()
-            ->assertSee('-2%')
+            ->assertSee('-30%')
+            ->assertSee('891')
+            ->assertDontSee('891.000')
             ->assertDontSee('Otros impuestos');
 
         $this->actingAs($client, 'client')
@@ -143,11 +145,11 @@ class ClientPortalAccessTest extends TestCase
             ->assertSeeInOrder(['Código', 'Calidad', 'ø Tubo', 'Rosca 1', 'Marca']);
     }
 
-    private function variant(): ProductVariant
+    private function variant(array $attributes = []): ProductVariant
     {
         $category = Category::create(['name' => 'Clientes', 'slug' => 'clientes', 'is_active' => true]);
         $product = Product::create(['category_id' => $category->id, 'name' => 'Filtro de prueba', 'slug' => 'filtro-prueba', 'is_active' => true]);
 
-        return ProductVariant::create(['product_id' => $product->id, 'code' => 'CLI-001', 'list_price' => 100, 'is_active' => true]);
+        return ProductVariant::create(array_merge(['product_id' => $product->id, 'code' => 'CLI-001', 'list_price' => 100, 'is_active' => true], $attributes));
     }
 }

@@ -18,10 +18,10 @@ class OpenApiDocumentationController extends Controller
         return response()->json([
             'openapi' => '3.1.0',
             'info' => [
-                'title' => 'Fitinox Legacy Integration API',
+                'title' => 'FITTINOX Legacy Integration API',
                 'version' => '1.0.0',
-                'description' => 'Integración bidireccional entre la web Fitinox y el sistema de gestión. Todas las operaciones requieren HTTPS y un token Bearer privado.',
-                'contact' => ['name' => 'Fitinox'],
+                'description' => 'Integración bidireccional entre la web FITTINOX y el sistema de gestión. Todas las operaciones requieren HTTPS y un token Bearer privado.',
+                'contact' => ['name' => 'FITTINOX'],
             ],
             'servers' => [[
                 'url' => rtrim(config('app.url'), '/'),

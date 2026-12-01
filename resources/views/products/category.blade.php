@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', $category->name.' | Fitinox')
+@section('title', $category->name.' | FITTINOX')
 @section('content')
 @if(!$category->parent_id && $childCategories->isNotEmpty())
     <section data-public-hero class="relative h-[240px] overflow-hidden min-[1224px]:h-[350px]">

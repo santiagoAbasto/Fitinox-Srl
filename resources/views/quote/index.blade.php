@@ -1,6 +1,6 @@
 @extends('layouts.public')
-@section('title', $page->seo_title ?: 'Solicitud de presupuesto | Fitinox')
-@section('meta_description', $page->seo_description ?: 'Solicitá un presupuesto personalizado de productos Fitinox.')
+@section('title', $page->seo_title ?: 'Solicitud de presupuesto | FITTINOX')
+@section('meta_description', $page->seo_description ?: 'Solicitá un presupuesto personalizado de productos FITTINOX.')
 @section('content')
 <section data-public-hero class="relative h-[240px] overflow-hidden min-[1224px]:h-[300px]">
     <img src="{{ Storage::url($page->hero_image ?: 'figma/quote/hero.png') }}" alt="" class="absolute inset-0 h-full w-full object-cover object-center">

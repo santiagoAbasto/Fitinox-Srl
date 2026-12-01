@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $download->title }} | Fitinox</title>
+    <title>{{ $download->title }} | FITTINOX</title>
     @vite(['resources/css/app.css'])
 </head>
 <body class="h-screen overflow-hidden bg-[#eef2f4] font-['Montserrat'] text-[#132b3b]">

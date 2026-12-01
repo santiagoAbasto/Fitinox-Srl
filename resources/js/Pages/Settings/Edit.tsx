@@ -72,8 +72,8 @@ export default function Edit({ settings, users, seo = {}, seoPages = [], canMana
     const seoImageInputRef = useRef<HTMLInputElement | null>(null);
     const [seoImagePreview, setSeoImagePreview] = useState<string | null>(null);
     const form = useForm<any>({
-        seo_title: settings.seo_title || 'Fitinox | Componentes para sistemas de control de fluidos',
-        seo_description: settings.seo_description || 'Componentes y soluciones Fitinox para conducción, instrumentación y control de fluidos.',
+        seo_title: settings.seo_title || 'FITTINOX | Componentes para sistemas de control de fluidos',
+        seo_description: settings.seo_description || 'Componentes y soluciones FITTINOX para conducción, instrumentación y control de fluidos.',
         seo_keywords: settings.seo_keywords || 'fitinox, conexiones, válvulas, acero inoxidable, control de fluidos',
         seo_og_image_file: null,
         remove_seo_og_image: false,
@@ -81,7 +81,7 @@ export default function Edit({ settings, users, seo = {}, seoPages = [], canMana
         client_area_enabled: settings.client_area_enabled !== '0',
         whatsapp_enabled: settings.whatsapp_enabled !== '0',
         whatsapp_number: settings.whatsapp_number || '5491140732016',
-        whatsapp_message: settings.whatsapp_message || 'Hola Fitinox, quisiera realizar una consulta.',
+        whatsapp_message: settings.whatsapp_message || 'Hola FITTINOX, quisiera realizar una consulta.',
         whatsapp_position: settings.whatsapp_position || 'right',
         instagram_url: settings.instagram_url || '',
         facebook_url: settings.facebook_url || '',
@@ -111,7 +111,7 @@ export default function Edit({ settings, users, seo = {}, seoPages = [], canMana
 
     return <AdminLayout title="Configuración"><Head title="Configuración | Fitinox"/>
         <form onSubmit={event=>{event.preventDefault(); form.post('/admin/settings',{forceFormData:true,preserveScroll:true});}} className="mx-auto max-w-[1120px] space-y-6">
-            <Section id="seo" title="SEO y enlaces compartidos" description="Definí cómo aparece Fitinox en Google, WhatsApp, LinkedIn y redes sociales." icon={SearchCheck}>
+            <Section id="seo" title="SEO y enlaces compartidos" description="Definí cómo aparece FITTINOX en Google, WhatsApp, LinkedIn y redes sociales." icon={SearchCheck}>
                 <div className="grid gap-7 xl:grid-cols-[minmax(0,1fr)_360px]">
                     <div className="space-y-5">
                         <div className="rounded-2xl border border-[#1954b7]/15 bg-[linear-gradient(135deg,rgba(25,84,183,.09),rgba(255,255,255,.95))] p-5">

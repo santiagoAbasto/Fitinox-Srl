@@ -17,7 +17,7 @@ class ClientCredentialsMail extends Mailable
 
     public function build(): self
     {
-        return $this->subject('Acceso a Zona Clientes | Fitinox')
+        return $this->subject('Acceso a Zona Clientes | FITTINOX')
             ->view('emails.client-credentials');
     }
 }

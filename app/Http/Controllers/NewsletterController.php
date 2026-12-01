@@ -19,7 +19,7 @@ class NewsletterController extends Controller
         if ($subscriber?->is_subscribed) {
             if (! empty($data['name'])) $subscriber->update(['name' => $data['name']]);
             $title = 'Ya estás suscrito';
-            $message = 'Este correo ya forma parte del newsletter de Fitinox.';
+            $message = 'Este correo ya forma parte del newsletter de FITTINOX.';
         } elseif ($subscriber) {
             $subscriber->update([
                 'name' => $data['name'] ?? $subscriber->name,
@@ -29,7 +29,7 @@ class NewsletterController extends Controller
                 'unsubscribe_source' => null,
             ]);
             $title = 'Suscripción reactivada';
-            $message = 'Volverás a recibir las novedades y actualizaciones de Fitinox.';
+            $message = 'Volverás a recibir las novedades y actualizaciones de FITTINOX.';
         } else {
             NewsletterSubscriber::create([
                 'email' => $email,
@@ -38,7 +38,7 @@ class NewsletterController extends Controller
                 'subscribed_at' => now(),
             ]);
             $title = 'Suscripción confirmada';
-            $message = 'Gracias por sumarte. Pronto recibirás novedades y actualizaciones de Fitinox.';
+            $message = 'Gracias por sumarte. Pronto recibirás novedades y actualizaciones de FITTINOX.';
         }
 
         return back()->with('newsletter_notice', compact('title', 'message'));

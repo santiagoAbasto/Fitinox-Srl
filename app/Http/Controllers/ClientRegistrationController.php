@@ -31,6 +31,6 @@ class ClientRegistrationController extends Controller
         ])->save();
         $outbox->client($user, 'client.registered');
 
-        return back()->with('client_registration_success', 'Recibimos tu solicitud. El equipo Fitinox te avisará cuando habilite tu cuenta.');
+        return back()->with('client_registration_success', 'Recibimos tu solicitud. El equipo FITTINOX te avisará cuando habilite tu cuenta.');
     }
 }

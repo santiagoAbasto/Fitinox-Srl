@@ -19,13 +19,13 @@ class FitinoxSeeder extends Seeder
         ]);
 
         foreach ([
-            ['site_name', 'Fitinox'], ['email_sales', 'ventas@fittinox.com.ar'],
+            ['site_name', 'FITTINOX'], ['email_sales', 'ventas@fittinox.com.ar'],
             ['email_quality', 'calidad@fittinox.com.ar'], ['email_warehouse', 'deposito@fittinox.com.ar'],
             ['email_admin', 'administracion@fittinox.com.ar'],
             ['phone', '+54 (011) 4738-5562 / +54 (011) 4764-2389 / 6647/8'],
             ['whatsapp', '54 9 11 4073-2016'],
             ['address', 'Calle 102 (ex industria) N 4946/52 (B1650MSN) San Martín. Bs As, Argentina'],
-            ['copyright', '© Copyright 2025 Fitinox S.R.L. Todos los derechos reservados'],
+            ['copyright', '© Copyright 2025 FITTINOX S.R.L. Todos los derechos reservados'],
         ] as [$key, $value]) {
             Setting::updateOrCreate(['key' => $key], compact('value'));
         }

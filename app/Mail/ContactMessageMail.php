@@ -17,7 +17,7 @@ class ContactMessageMail extends Mailable
 
     public function build(): self
     {
-        return $this->subject('Nueva consulta desde fitinox.com.ar')
+        return $this->subject('Nueva consulta desde FITTINOX')
             ->view('emails.contact-message');
     }
 }

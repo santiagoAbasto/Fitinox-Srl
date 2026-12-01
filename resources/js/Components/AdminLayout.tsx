@@ -400,7 +400,7 @@ export default function AdminLayout({ title, children }: PropsWithChildren<{ tit
         <aside className={`fixed inset-y-0 left-0 z-40 flex w-[272px] flex-col bg-[#132b3b] text-white shadow-[16px_0_50px_rgba(7,19,27,.12)] transition-transform duration-200 motion-reduce:transition-none lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}>
             <div className="px-5 pt-6 pb-5">
                 <Link href="/admin" className="block">
-                    <img src="/storage/figma/header-footer/footer-logo-mask.png" width="202" height="53" className="h-auto w-[202px] object-contain brightness-0 invert" alt="Fitinox S.R.L."/>
+                    <img src="/storage/figma/header-footer/footer-logo-mask.png" width="202" height="53" className="h-auto w-[202px] object-contain brightness-0 invert" alt="FITTINOX S.R.L."/>
                 </Link>
                 <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
                     <span className="text-[10px] font-medium tracking-[.14em] text-white/45">PANEL ADMINISTRATIVO</span>

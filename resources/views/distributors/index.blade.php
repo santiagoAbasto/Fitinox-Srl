@@ -1,6 +1,6 @@
 @extends('layouts.public')
-@section('title', $page->seo_title ?: 'Distribuidores | Fitinox')
-@section('meta_description', $page->seo_description ?: 'Encontrá distribuidores oficiales de Fitinox en Argentina.')
+@section('title', $page->seo_title ?: 'Distribuidores | FITTINOX')
+@section('meta_description', $page->seo_description ?: 'Encontrá distribuidores oficiales de FITTINOX en Argentina.')
 @section('content')
 <section data-public-hero class="relative h-[240px] overflow-hidden min-[1224px]:h-[300px]">
     <img src="{{ Storage::url($page->hero_image ?: 'figma/distributors/hero.png') }}" alt="" class="absolute inset-0 h-full w-full object-cover object-center">

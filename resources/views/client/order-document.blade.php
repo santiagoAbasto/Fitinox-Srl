@@ -1,5 +1,5 @@
 @extends('layouts.client')
-@section('title', 'Pedido '.$order->number.' | Fitinox')
+@section('title', 'Pedido '.$order->number.' | FITTINOX')
 @section('content')
 <section class="fitinox-content-1224 min-h-[620px] pt-[24px] pb-[96px]">
     @php($statusLabels = ['received' => 'Recibido', 'processing' => 'En proceso', 'quoted' => 'Cotizado', 'completed' => 'Completado', 'cancelled' => 'Cancelado'])

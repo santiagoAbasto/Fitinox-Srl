@@ -1,6 +1,6 @@
 @extends('layouts.public')
-@section('title', $page->seo_title ?: 'Videos | Fitinox')
-@section('meta_description', $page->seo_description ?: 'Videos institucionales, instructivos y novedades de Fitinox.')
+@section('title', $page->seo_title ?: 'Videos | FITTINOX')
+@section('meta_description', $page->seo_description ?: 'Videos institucionales, instructivos y novedades de FITTINOX.')
 @section('content')
 <section data-public-hero class="relative h-[240px] overflow-hidden min-[1224px]:h-[300px]">
     <img src="{{ Storage::url($page->hero_image ?: 'figma/videos/hero.png') }}" alt="" class="absolute inset-0 h-full w-full object-cover object-center">

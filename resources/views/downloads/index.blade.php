@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', $page->seo_title ?: 'Descargas | Fitinox')
+@section('title', $page->seo_title ?: 'Descargas | FITTINOX')
 @section('content')
 <section data-public-hero class="relative h-[240px] overflow-hidden min-[1224px]:h-[300px]">
     <img src="{{ Storage::url($page->hero_image ?: 'figma/downloads/hero.png') }}" alt="" class="absolute inset-0 h-full w-full object-cover">

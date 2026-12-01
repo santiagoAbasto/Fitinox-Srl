@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', $page->seo_title ?: 'Calidad | Fitinox')
+@section('title', $page->seo_title ?: 'Calidad | FITTINOX')
 @section('content')
 @php($sections = $page->sections ?? [])
 <section data-public-hero class="relative h-[240px] overflow-hidden min-[1224px]:h-[300px]">

@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
-@section('title', $page->seo_title ?: (($settings['seo_title'] ?? null) ?: 'Nosotros | Fitinox'))
-@section('meta_description', $page->seo_description ?: (($settings['seo_description'] ?? null) ?: 'Conocé la trayectoria, misión, visión y compromiso con la calidad de Fitinox.'))
+@section('title', $page->seo_title ?: (($settings['seo_title'] ?? null) ?: 'Nosotros | FITTINOX'))
+@section('meta_description', $page->seo_description ?: (($settings['seo_description'] ?? null) ?: 'Conocé la trayectoria, misión, visión y compromiso con la calidad de FITTINOX.'))
 
 @section('content')
 <section data-public-hero class="relative h-[240px] overflow-hidden min-[1224px]:h-[300px]">

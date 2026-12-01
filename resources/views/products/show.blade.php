@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', $product->name.' | Fitinox')
+@section('title', $product->name.' | FITTINOX')
 @section('content')
 <div class="fitinox-content-1224 py-5 sm:py-6">
     <p class="flex flex-wrap gap-x-1 text-[12px] leading-[18px]"><a href="/" class="font-bold">Inicio</a><span>&gt;</span><a href="/productos" class="font-bold">Productos</a><span>&gt;</span><a href="{{ route('products.category',$product->category) }}" class="font-bold">{{ $product->category->name }}</a><span>&gt;</span><span>{{ $product->name }}</span></p>
