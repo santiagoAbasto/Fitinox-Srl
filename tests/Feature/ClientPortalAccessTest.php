@@ -108,7 +108,18 @@ class ClientPortalAccessTest extends TestCase
         $parent = Category::create(['name' => 'Accesorios', 'slug' => 'accesorios', 'is_active' => true]);
         $category = Category::create(['parent_id' => $parent->id, 'name' => 'Conectores', 'slug' => 'conectores', 'is_active' => true]);
         $product = Product::create(['category_id' => $category->id, 'name' => 'Recto macho', 'slug' => 'recto-macho', 'is_active' => true]);
-        ProductVariant::create(['product_id' => $product->id, 'code' => 'RM-001', 'list_price' => 100, 'is_active' => true]);
+        ProductVariant::create([
+            'product_id' => $product->id,
+            'code' => 'RM-001',
+            'list_price' => 100,
+            'is_active' => true,
+            'characteristics' => [
+                'calidad' => ['label' => 'Calidad', 'value' => 'AISI 316'],
+                'diametro_tubo' => ['label' => 'ø Tubo', 'value' => '1/8\"'],
+                'rosca_1' => ['label' => 'Rosca 1', 'value' => '1/4\"'],
+                'marca' => ['label' => 'Marca', 'value' => 'AJA-LOCK'],
+            ],
+        ]);
 
         $this->actingAs($client, 'client')
             ->get('/clientes/productos')
@@ -124,6 +135,7 @@ class ClientPortalAccessTest extends TestCase
             ->get('/clientes/productos/recto-macho')
             ->assertOk()
             ->assertSee('RM-001')
+            ->assertSeeInOrder(['Cod', 'Calidad', 'ø Tubo', 'Rosca 1', 'Marca', 'Precio'])
             ->assertSee('Agregar RM-001 al carrito');
     }
 

@@ -30,11 +30,11 @@
 
     <section class="mt-14 sm:mt-16 min-[1224px]:mt-[80px]">
         <div class="overflow-x-auto">
-            <table class="min-w-[1224px] w-full table-fixed border-separate border-spacing-0 text-left">
+            <table class="w-full min-w-[1100px] table-fixed border-separate border-spacing-0 text-left" style="min-width: {{ max(1100, 790 + ($characteristicColumns->count() * 145)) }}px">
                 <thead class="h-[52px] bg-[#132b3b] text-center text-[16px] font-bold leading-[24px] text-white">
                     <tr class="h-[52px]">
-                        <th class="w-[205px] rounded-tl-[10px] px-[17px] text-left">Cod</th>
-                        <th class="w-[115px] px-[12px]">Tubo</th><th class="w-[115px] px-[12px]">Rosca</th>
+                        <th class="w-[190px] rounded-tl-[10px] px-[17px] text-left">Cod</th>
+                        @foreach($characteristicColumns as $column)<th class="w-[145px] px-[12px]">{{ $column['label'] }}</th>@endforeach
                         <th class="w-[115px] px-[12px]">Precio</th><th class="w-[120px] px-[12px]">Descuento</th>
                         <th class="w-[150px] px-[12px]">Precio<br>con desc.</th><th class="w-[125px] px-[12px]">Stock<br>físico</th>
                         <th class="w-[175px] px-[12px]">Stock<br>en tránsito</th><th class="w-[125px] px-[12px]">Cantidad</th>
@@ -48,8 +48,7 @@
                         @php($finalPrice = round($listPrice * (1 - ($discount / 100)), 2))
                         <tr class="h-[109px] bg-white odd:bg-[#f5f5f5]">
                             <td class="border-b border-[#d8dcdd] px-[17px] py-0 whitespace-nowrap">{{ $variant->code }}</td>
-                            <td class="border-b border-[#d8dcdd] px-[12px] py-0 text-center">{{ $variant->tube ?: '—' }}</td>
-                            <td class="border-b border-[#d8dcdd] px-[12px] py-0 text-center">{{ $variant->thread ?: '—' }}</td>
+                            @foreach($characteristicColumns as $column)<td class="border-b border-[#d8dcdd] px-[12px] py-0 text-center">{{ $variant->characteristicValue($column['key']) ?: '—' }}</td>@endforeach
                             <td class="border-b border-[#d8dcdd] px-[12px] py-0 text-center whitespace-nowrap">USD {{ number_format($listPrice, 2, ',', '.') }}</td>
                             <td class="border-b border-[#d8dcdd] px-[12px] py-0 text-center">{{ $discount ? '-'.rtrim(rtrim((string) $discount, '0'), '.').'%' : '—' }}</td>
                             <td class="border-b border-[#d8dcdd] px-[12px] py-0 text-center whitespace-nowrap">USD {{ number_format($finalPrice, 2, ',', '.') }}</td>
@@ -67,7 +66,7 @@
                             <td class="border-b border-[#d8dcdd] px-[12px] py-0 text-center"><form id="add-variant-{{ $variant->id }}" action="{{ route('client.cart.add', $variant) }}" method="POST">@csrf<button aria-label="Agregar {{ $variant->code }} al carrito" class="inline-flex size-[48px] items-center justify-center rounded-[14px] border border-[#1954b7] text-[#1954b7] transition hover:bg-[#edf3f7]"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h2l1.2 11.2a2 2 0 0 0 2 1.8h8.7a2 2 0 0 0 1.9-1.4L21 7H6M9 21h.01M17 21h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form></td>
                         </tr>
                     @empty
-                        <tr><td colspan="10" class="border-b border-[#d8dcdd] px-4 py-14 text-center text-[#65747c]">Todavía no hay variantes publicadas.</td></tr>
+                        <tr><td colspan="{{ 8 + $characteristicColumns->count() }}" class="border-b border-[#d8dcdd] px-4 py-14 text-center text-[#65747c]">Todavía no hay variantes publicadas.</td></tr>
                     @endforelse
                 </tbody>
             </table>
