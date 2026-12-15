@@ -5,12 +5,17 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="analytics-enabled" content="{{ config('analytics.enabled') ? '1' : '0' }}">
     <meta name="posthog-key" content="{{ config('analytics.posthog.key') }}"><meta name="posthog-host" content="{{ config('analytics.posthog.host') }}"><meta name="posthog-recordings" content="{{ config('analytics.posthog.recordings') ? '1' : '0' }}">
+    @php($canonicalUrl = url()->current())
     <title>@yield('title', $settings['seo_title'] ?? 'Productos | FITTINOX')</title>
     <meta name="description" content="@yield('meta_description', $settings['seo_description'] ?? 'Componentes y soluciones FITTINOX para conducción, instrumentación y control de fluidos.')">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
     @php($pageKeywords = data_get($page ?? null, 'sections.seo_keywords'))
     @if(!empty($pageKeywords ?: ($settings['seo_keywords'] ?? null)))<meta name="keywords" content="{{ $pageKeywords ?: $settings['seo_keywords'] }}">@endif
     <meta property="og:title" content="@yield('title', $settings['seo_title'] ?? 'FITTINOX')">
     <meta property="og:description" content="@yield('meta_description', $settings['seo_description'] ?? '')">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FITTINOX">
     @include('components.share-image-meta', ['settings' => $settings, 'fallbackImage' => data_get($page ?? null, 'sections.header_logo'), 'pageImage' => data_get($page ?? null, 'sections.seo_og_image')])
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">

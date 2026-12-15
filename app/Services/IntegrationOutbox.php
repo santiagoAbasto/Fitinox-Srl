@@ -17,7 +17,7 @@ class IntegrationOutbox
 
         return $this->capture($eventType, 'client', $user->id, [
             'web_id' => $user->id,
-            'cod_cliente' => $user->integrationClient?->external_code,
+            'cod_cliente' => $user->external_client_id ?? $user->integrationClient?->external_code,
             'nombre' => $user->name,
             'razon_social' => $user->company,
             'email' => $user->email,
@@ -48,7 +48,7 @@ class IntegrationOutbox
             'fecha_entrega' => $order->delivery_date?->format('Y-m-d'),
             'cliente' => [
                 'web_id' => $order->user_id,
-                'cod_cliente' => $order->user?->integrationClient?->external_code,
+                'cod_cliente' => $order->user?->external_client_id ?? $order->user?->integrationClient?->external_code,
                 'razon_social' => $order->user?->company,
                 'email' => $order->user?->email,
                 'Nro_documento' => $order->user?->tax_id,

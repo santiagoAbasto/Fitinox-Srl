@@ -99,7 +99,7 @@ class OpenApiDocumentationController extends Controller
                     'post' => [
                         'tags' => ['Clientes'],
                         'summary' => 'Crear o actualizar clientes',
-                        'description' => 'Guarda los datos del sistema de gestión. Sólo vincula una cuenta web existente cuando coincide de forma segura por email válido o CUIT; nunca crea una cuenta de acceso.',
+                        'description' => 'Guarda los datos del sistema de gestión. Vincula primero por el ID de cliente FITTINOX (cod_cliente) asignado en Zona Clientes y, si no existe, por email válido o CUIT; nunca crea una cuenta de acceso.',
                         'operationId' => 'upsertClients',
                         'parameters' => [$this->idempotencyParameter()],
                         'requestBody' => [

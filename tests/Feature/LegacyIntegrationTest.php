@@ -161,6 +161,32 @@ class LegacyIntegrationTest extends TestCase
         $this->assertSame('ATANOR S.A.', $user->fresh()->company);
     }
 
+    public function test_it_links_an_existing_portal_user_by_the_fittinox_client_id_before_names_or_email(): void
+    {
+        $user = User::factory()->create([
+            'role' => 'client',
+            'external_client_id' => 'F-1042',
+            'company' => 'Nombre cargado distinto',
+            'tax_id' => null,
+        ]);
+
+        $this->withToken('integration-test-token')
+            ->withHeader('Idempotency-Key', 'clients-external-id-001')
+            ->postJson('/api/v1/integration/clients/upsert', [
+                'records' => [[
+                    'cod_cliente' => 'F-1042',
+                    'razon_social' => 'FITTINOX S.R.L. - Nombre desde sistema',
+                ]],
+            ])
+            ->assertOk()
+            ->assertJsonPath('linked', 1);
+
+        $this->assertDatabaseHas('integration_clients', [
+            'external_code' => 'F-1042',
+            'user_id' => $user->id,
+        ]);
+    }
+
     public function test_client_transport_data_round_trips_through_the_api_and_prefills_the_linked_portal_user(): void
     {
         $user = User::factory()->create([

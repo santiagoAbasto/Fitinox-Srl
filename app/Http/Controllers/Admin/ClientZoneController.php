@@ -24,7 +24,7 @@ class ClientZoneController extends Controller
     public function index(Request $request)
     {
         return Inertia::render('ClientZone/Index', [
-            'clients' => User::query()->where('role', 'client')->latest()->get(['id', 'name', 'email', 'company', 'phone', 'tax_id', 'discount_percent', 'can_view_price_lists', 'default_transport_name', 'default_transport_address', 'default_transport_phone', 'default_delivery_destination', 'is_active', 'approval_status', 'account_source', 'deactivation_source', 'created_at']),
+            'clients' => User::query()->where('role', 'client')->latest()->get(['id', 'name', 'email', 'company', 'phone', 'tax_id', 'external_client_id', 'discount_percent', 'can_view_price_lists', 'default_transport_name', 'default_transport_address', 'default_transport_phone', 'default_delivery_destination', 'is_active', 'approval_status', 'account_source', 'deactivation_source', 'created_at']),
             'integrationClients' => IntegrationClient::query()->whereNull('user_id')->orderBy('business_name')->get(['id', 'external_code', 'business_name', 'email_candidates', 'tax_id', 'transport_name', 'transport_address', 'transport_phone', 'delivery_destination', 'last_received_at']),
             'variants' => ProductVariant::query()->with('product.category')->where('is_active', true)->orderBy('code')->paginate(25, ['id', 'product_id', 'code', 'tube', 'thread', 'quality', 'list_price'], 'variants_page')->withQueryString(),
             'orders' => ClientOrder::query()->with(['user:id,name,email,company', 'items'])->latest()->take(60)->get(),
@@ -105,6 +105,7 @@ class ClientZoneController extends Controller
             'company' => ['nullable', 'string', 'max:150'],
             'phone' => ['nullable', 'string', 'max:50'],
             'tax_id' => ['nullable', 'string', 'max:40'],
+            'external_client_id' => ['nullable', 'string', 'max:80', Rule::unique('users', 'external_client_id')->ignore($user?->id)],
             'discount_percent' => ['required', 'numeric', 'min:0', 'max:100'],
             'can_view_price_lists' => ['nullable', 'boolean'],
             'default_transport_name' => ['nullable', 'string', 'max:120'],

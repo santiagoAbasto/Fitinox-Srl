@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\QualityController;
@@ -35,6 +36,7 @@ use App\Http\Controllers\Admin\AnalyticsController as AdminAnalyticsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/integracion/api', [OpenApiDocumentationController::class, 'ui'])->middleware('throttle:30,1')->name('integration.docs');
 Route::post('/analytics/events', AnalyticsEventController::class)->middleware('throttle:analytics')->name('analytics.events');
 Route::get('/idioma/{locale}', LocaleController::class)->whereIn('locale', ['es', 'en'])->name('locale.switch');

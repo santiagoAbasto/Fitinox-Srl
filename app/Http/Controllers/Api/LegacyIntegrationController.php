@@ -204,7 +204,10 @@ class LegacyIntegrationController extends Controller
 
         return $this->idempotent($request, 'clients.upsert', function () use ($data) {
             $result = ['processed' => 0, 'created' => 0, 'updated' => 0, 'unchanged' => 0, 'stale' => 0, 'linked' => 0, 'unlinked' => 0];
-            $portalUsers = User::query()->where('role', 'client')->get(['id', 'email', 'tax_id', 'company']);
+            $portalUsers = User::query()->where('role', 'client')->get(['id', 'email', 'tax_id', 'company', 'external_client_id']);
+            $usersByExternalClientId = $portalUsers
+                ->filter(fn (User $user) => filled($user->external_client_id))
+                ->keyBy(fn (User $user) => $this->identifier($user->external_client_id));
             $usersByEmail = $portalUsers->keyBy(fn (User $user) => mb_strtolower($user->email));
             $usersByTaxId = $portalUsers->filter(fn (User $user) => $this->normalizedTaxId($user->tax_id) !== null)
                 ->keyBy(fn (User $user) => $this->normalizedTaxId($user->tax_id));
@@ -240,6 +243,9 @@ class LegacyIntegrationController extends Controller
                 }
 
                 $user = $client?->user;
+                if (! $user) {
+                    $user = $usersByExternalClientId->get($externalCode);
+                }
                 if (! $user) {
                     foreach ($emails as $email) {
                         $user = $usersByEmail->get(mb_strtolower($email));
