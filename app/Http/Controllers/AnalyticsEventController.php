@@ -8,6 +8,7 @@ use App\Models\AnalyticsSession;
 use App\Services\AnalyticsBotDetector;
 use App\Services\AnalyticsIpService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -42,7 +43,11 @@ class AnalyticsEventController extends Controller
             $count = 0;
             foreach ($data['events'] as $event) {
                 $properties = $this->safeProperties($event['properties'] ?? []);
-                $created = isset($event['timestamp']) ? now()->parse($event['timestamp'])->clamp(now()->subDay(), now()->addMinute()) : now();
+                $created = isset($event['timestamp']) ? Carbon::parse($event['timestamp']) : now();
+                $earliest = now()->subDay();
+                $latest = now()->addMinute();
+                if ($created->lt($earliest)) $created = $earliest;
+                if ($created->gt($latest)) $created = $latest;
                 $record = AnalyticsEvent::firstOrCreate(['event_uuid'=>$event['id']], [
                     'analytics_session_id'=>$session->id,'event_name'=>$event['name'],'path'=>$event['path']??null,
                     'properties'=>$properties,'is_bot'=>$bot['is_bot'],'country_code'=>$countryCode,'created_at'=>$created,

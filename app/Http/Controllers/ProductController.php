@@ -9,6 +9,7 @@ use App\Services\DeepLTranslationService;
 use Dompdf\Dompdf;
 use Dompdf\Options;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
@@ -255,7 +256,10 @@ class ProductController extends Controller
 
     private function dataUri(string $path): ?string
     {
-        $absolute = storage_path('app/public/'.$path);
+        // Keep PDF media in sync with the configured public disk. In shared
+        // hosting that disk is served from public_html/storage, rather than
+        // Laravel's default storage/app/public directory.
+        $absolute = Storage::disk('public')->path($path);
         if (!is_file($absolute)) return null;
         return 'data:'.mime_content_type($absolute).';base64,'.base64_encode(file_get_contents($absolute));
     }

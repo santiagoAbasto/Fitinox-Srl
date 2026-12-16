@@ -15,6 +15,11 @@
     <div class="flex items-start gap-3 p-4"><span class="grid size-11 shrink-0 place-items-center rounded-[14px] bg-[#e9f8f0] text-[#17845c]"><svg class="size-6" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="grow pt-0.5"><p class="text-[13px] font-semibold text-[#132b3b]">Mensaje enviado</p><p class="mt-1 text-[11px] leading-[17px] text-[#65747c]">{{ session('success') }}</p></div><button type="button" onclick="this.closest('#contact-success').remove()" class="grid size-8 place-items-center rounded-full text-[#8b979d]" aria-label="Cerrar">×</button></div>
 </div>
 @endif
+@if(session('error'))
+<div id="contact-error" role="alert" class="fixed top-[120px] right-6 z-[70] w-[min(390px,calc(100vw-48px))] overflow-hidden rounded-[20px] border border-red-100 bg-white/95 shadow-[0_24px_70px_rgba(7,19,27,.22)] backdrop-blur-xl">
+    <div class="flex items-start gap-3 p-4"><span class="grid size-11 shrink-0 place-items-center rounded-[14px] bg-red-50 text-red-600"><svg class="size-6" viewBox="0 0 24 24" fill="none"><path d="M12 8v4m0 4h.01M10.3 3.5 2.8 16.2A2 2 0 0 0 4.5 19h15a2 2 0 0 0 1.7-2.8L13.7 3.5a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="grow pt-0.5"><p class="text-[13px] font-semibold text-[#132b3b]">No se pudo enviar el correo</p><p class="mt-1 text-[11px] leading-[17px] text-[#65747c]">{{ session('error') }}</p></div><button type="button" onclick="this.closest('#contact-error').remove()" class="grid size-8 place-items-center rounded-full text-[#8b979d]" aria-label="Cerrar">×</button></div>
+</div>
+@endif
 
 @php
     $address = $settings['contact_address'] ?? $settings['address'] ?? 'Calle 102 (ex industria) N 4946/52 (B1650MSN) San Martín. Bs As, Argentina';
@@ -80,5 +85,5 @@
 </dialog>
 @endif
 <script>window.FitinoxContactLocation = {{ Illuminate\Support\Js::from(['name' => 'Fitinox S.R.L.', 'address' => $mapAddress, 'latitude' => $contactLatitude, 'longitude' => $contactLongitude]) }};</script>
-<script>window.setTimeout(() => document.getElementById('contact-success')?.remove(), 5200);</script>
+<script>window.setTimeout(() => { document.getElementById('contact-success')?.remove(); document.getElementById('contact-error')?.remove(); }, 5200);</script>
 @endsection
