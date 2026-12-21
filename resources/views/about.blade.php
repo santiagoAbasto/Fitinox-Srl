@@ -30,7 +30,7 @@
                 [$page->sections['vision_title'], $page->sections['vision_text'], $page->sections['vision_icon']],
                 [$page->sections['quality_title'], $page->sections['quality_text'], $page->sections['quality_icon']],
             ] as [$title, $text, $icon])
-            <article data-reveal-item class="flex min-h-[320px] min-w-0 flex-col items-center rounded-[6px] bg-white px-5 py-10 text-center min-[1224px]:h-[392px] min-[1224px]:px-[19px] min-[1224px]:pt-[58px] min-[1224px]:pb-5">
+            <article data-reveal-item class="flex min-h-[320px] min-w-0 flex-col items-center rounded-[6px] bg-white px-5 py-10 text-center min-[1224px]:min-h-[392px] min-[1224px]:px-[19px] min-[1224px]:pt-[58px] min-[1224px]:pb-5">
                 <div class="flex h-16 shrink-0 items-center justify-center"><img src="{{ Storage::url($icon) }}" alt="" class="max-h-16 max-w-16 object-contain"></div>
                 <h3 class="mt-7 break-words text-[22px] leading-[1.2] font-semibold text-fitinox sm:text-[24px]">{{ $title }}</h3>
                 <p class="mt-5 max-w-[354px] break-words text-[16px] leading-6 text-[#35363a]">{{ $text }}</p>
