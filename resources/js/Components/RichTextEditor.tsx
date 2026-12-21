@@ -146,7 +146,7 @@ export default function RichTextEditor({ label, value, onChange, placeholder = '
                     document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
                     emitChange();
                 }}
-                className="admin-rich-text min-h-[210px] px-4 py-4 text-[14px] leading-7 text-[#35363a] outline-none empty:before:pointer-events-none empty:before:text-[#9ca4aa] empty:before:content-[attr(data-placeholder)]"
+                className="admin-rich-text min-h-[210px] max-h-[420px] overflow-y-auto px-4 py-4 text-[14px] leading-7 text-[#35363a] outline-none empty:before:pointer-events-none empty:before:text-[#9ca4aa] empty:before:content-[attr(data-placeholder)]"
             />
         </div>
         {error && <p className="mt-1 text-[11px] text-red-600">{error}</p>}

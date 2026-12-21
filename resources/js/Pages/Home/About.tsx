@@ -1,5 +1,5 @@
-import { Head, useForm } from '@inertiajs/react';
-import { Building2, Save, UploadCloud } from 'lucide-react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import { ArrowUpRight, Building2, Save, UploadCloud } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import AdminLayout from '../../Components/AdminLayout';
 import RichTextEditor from '../../Components/RichTextEditor';
@@ -28,7 +28,7 @@ export default function About({ page }: { page: any }) {
     return <AdminLayout title="Nosotros en Home">
         <Head title="Nosotros en Home | Fitinox"/>
         <form onSubmit={event => { event.preventDefault(); form.post('/admin/home/about', { forceFormData: true, preserveScroll: true }); }} className="mx-auto max-w-[1080px]">
-            <header className="mb-7"><h2 className="text-[18px] font-semibold text-[#132b3b]">Bloque institucional</h2><p className="mt-1 text-[13px] leading-6 text-[#738087]">Este contenido corresponde directamente a la sección Nosotros de la página principal.</p></header>
+            <header className="mb-7"><h2 className="text-[18px] font-semibold text-[#132b3b]">Bloque institucional</h2><p className="mt-1 text-[13px] leading-6 text-[#738087]">Este contenido corresponde a la sección Nosotros de la página principal.</p><Link href="/admin/nosotros#contenido" className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1954b7] hover:text-[#132b3b]">Editar la página institucional completa <ArrowUpRight size={14}/></Link></header>
             <div className="overflow-hidden rounded-2xl border border-[#e0e6e9] bg-white shadow-[0_8px_30px_rgba(19,43,59,.05)]">
                 <div className="flex items-center gap-3 border-b border-[#edf0f2] px-6 py-5"><span className="grid size-10 place-items-center rounded-lg bg-[#edf3f7] text-[#132b3b]"><Building2 size={19}/></span><div><h2 className="text-[15px] font-semibold text-[#132b3b]">Nosotros en Home</h2><p className="mt-1 text-[11px] text-[#7b878e]">Imagen, título, descripción y botón</p></div></div>
                 <div className="grid gap-0 lg:grid-cols-[.92fr_1.08fr]">
@@ -44,7 +44,7 @@ export default function About({ page }: { page: any }) {
                     </div>
                 </div>
             </div>
-            <div className="mt-5 flex justify-end"><button disabled={form.processing || !form.isDirty} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-[#1954b7] px-5 text-[12px] font-semibold text-white transition hover:bg-[#132b3b] disabled:cursor-not-allowed disabled:opacity-45"><Save size={15}/>{form.processing ? 'Guardando…' : 'Guardar cambios'}</button></div>
+            <div className="sticky bottom-5 z-20 mt-5 flex items-center justify-between rounded-xl border border-[#dfe5e8] bg-white/95 px-5 py-3.5 shadow-[0_14px_45px_rgba(19,43,59,.14)] backdrop-blur"><span className="text-[11px] text-[#6e7981]">{form.isDirty ? 'Hay cambios sin guardar' : 'Todo está guardado'}</span><button disabled={form.processing || !form.isDirty} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-[#1954b7] px-5 text-[12px] font-semibold text-white transition hover:bg-[#132b3b] disabled:cursor-not-allowed disabled:opacity-45"><Save size={15}/>{form.processing ? 'Guardando…' : 'Guardar cambios'}</button></div>
         </form>
     </AdminLayout>;
 }
