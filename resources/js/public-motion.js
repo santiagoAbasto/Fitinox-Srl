@@ -402,35 +402,6 @@ if (catalogSearchDialog) {
     });
 }
 
-const clientLoginDialog = document.querySelector('[data-client-login-dialog]');
-
-if (clientLoginDialog) {
-    const openClientLogin = () => clientLoginDialog.showModal();
-    document.querySelectorAll('[data-client-login-trigger]').forEach((trigger) => {
-        trigger.addEventListener('click', openClientLogin);
-    });
-    clientLoginDialog.querySelectorAll('[data-client-login-close]').forEach((button) => {
-        button.addEventListener('click', () => clientLoginDialog.close());
-    });
-    clientLoginDialog.addEventListener('click', (event) => {
-        if (event.target === clientLoginDialog) clientLoginDialog.close();
-    });
-
-    const clientRegisterDialog = document.querySelector('[data-client-register-dialog]');
-    document.querySelectorAll('[data-client-register-trigger]').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-            clientLoginDialog.close();
-            clientRegisterDialog?.showModal();
-        });
-    });
-    clientRegisterDialog?.querySelectorAll('[data-client-register-close]').forEach((button) => {
-        button.addEventListener('click', () => clientRegisterDialog.close());
-    });
-    clientRegisterDialog?.addEventListener('click', (event) => {
-        if (event.target === clientRegisterDialog) clientRegisterDialog.close();
-    });
-}
-
 const distributorMapElement = document.getElementById('distributor-map');
 const contactMapElement = document.getElementById('contact-map');
 

@@ -35,7 +35,7 @@ export default defineConfig({
     plugins: [
         lucideDirectImports(),
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.tsx', 'resources/js/public-motion.js'],
+            input: ['resources/css/app.css', 'resources/js/app.tsx', 'resources/js/public-motion.js', 'resources/js/auth-forms.js'],
             refresh: true,
         }),
         tailwindcss(),

@@ -35,19 +35,26 @@ class TurnstileService
             report($exception);
             $this->reject($request, $action, 'verification_unavailable');
         }
+        // El sitio responde con y sin "www.": ambos son el mismo dominio.
+        $bareHost = fn ($host) => preg_replace('/^www\./i', '', strtolower((string) $host));
         $hostname = config('services.turnstile.hostname');
-        if (!($result['success'] ?? false)
-            || ($hostname && ($result['hostname'] ?? null) !== $hostname)
-            || (($result['action'] ?? null) !== $action)) {
-            $this->reject($request, $action, 'invalid_challenge');
-        }
+        // Vale el dominio desde el que se envió el formulario: un TURNSTILE_HOSTNAME mal escrito no debe bloquear a todos.
+        $allowedHosts = array_map($bareHost, array_filter([$hostname, $request->getHost()]));
+        // Motivo exacto en el log: sin él no se distingue un token vencido de un dominio mal configurado.
+        $reason = match (true) {
+            !($result['success'] ?? false) => 'invalid_challenge:'.implode(',', (array) ($result['error-codes'] ?? [])),
+            ! in_array($bareHost($result['hostname'] ?? ''), $allowedHosts, true) => 'hostname_mismatch:'.($result['hostname'] ?? '').'!='.implode('|', $allowedHosts),
+            ($result['action'] ?? null) !== $action => 'action_mismatch:'.($result['action'] ?? ''),
+            default => null,
+        };
+        if ($reason) $this->reject($request, $action, $reason);
     }
 
     private function reject(Request $request, string $action, string $reason): never
     {
         Log::warning('security.turnstile_rejected', [
             'action' => str_replace(["\r", "\n"], '', $action),
-            'reason' => $reason,
+            'reason' => mb_substr(str_replace(["\r", "\n"], '', $reason), 0, 200),
             'ip_hash' => hash('sha256', (string) $request->ip()),
         ]);
 

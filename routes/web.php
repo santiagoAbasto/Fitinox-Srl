@@ -67,10 +67,9 @@ Route::post('/salir', [AuthController::class, 'destroy'])->middleware('auth')->n
 // No usamos el middleware `guest` aquí: su redirección por defecto apunta a
 // la ruta pública `home`. El controlador conoce el destino administrativo.
 Route::get('/admin/login', [AuthController::class, 'create'])->name('login');
-// El modal público de Clientes también usa este endpoint. No puede vivir
-// dentro de `guest`: una sesión administrativa previa debe poder reemplazarse
-// al ingresar con una cuenta cliente.
 Route::post('/admin/login', [AuthController::class, 'store'])->middleware('throttle:login')->name('login.store');
+// Clientes ingresan solo desde el modal público; no existe una página de acceso propia.
+Route::post('/clientes', [AuthController::class, 'storeClient'])->middleware('throttle:login')->name('client.login.store');
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::redirect('/', '/admin/analytics')->name('dashboard');
     Route::get('/analytics', AdminAnalyticsController::class)->name('analytics');

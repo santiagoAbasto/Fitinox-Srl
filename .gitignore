@@ -84,3 +84,6 @@ Homestead.json
 Homestead.yaml
 Vagrantfile
 docker-compose.override.yml
+
+# Mapa local de graphify (no viaja al repositorio ni al servidor)
+/graphify-out/

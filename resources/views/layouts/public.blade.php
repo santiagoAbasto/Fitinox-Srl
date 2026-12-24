@@ -19,7 +19,7 @@
     @include('components.share-image-meta', ['settings' => $settings, 'fallbackImage' => data_get($page ?? null, 'sections.header_logo'), 'pageImage' => data_get($page ?? null, 'sections.seo_og_image')])
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css', 'resources/js/public-motion.js'])
+    @vite(['resources/css/app.css', 'resources/js/public-motion.js', 'resources/js/auth-forms.js'])
     @if(config('services.turnstile.site_key'))<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>@endif
 </head>
 <body>

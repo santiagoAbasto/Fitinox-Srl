@@ -17,6 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('clientes', 'clientes/*')
+            ? route('home', ['acceso' => 'clientes'])
+            : route('login'));
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureAdminUser::class,
             'client' => \App\Http\Middleware\EnsureClientUser::class,
