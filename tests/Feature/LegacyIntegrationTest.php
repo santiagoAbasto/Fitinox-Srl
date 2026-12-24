@@ -287,6 +287,37 @@ class LegacyIntegrationTest extends TestCase
         $this->assertNotNull($event->fresh()->acknowledged_at);
     }
 
+    public function test_orders_carry_the_management_code_assigned_when_approving_the_client(): void
+    {
+        $client = User::factory()->create(['role' => 'client', 'is_active' => false, 'approval_status' => 'pending', 'email' => 'compras@example.com']);
+        $order = ClientOrder::create([
+            'user_id' => $client->id, 'number' => 'FC-20261222-00001', 'status' => 'received',
+            'subtotal' => 10, 'discount_total' => 0, 'total' => 10,
+        ]);
+        // El pedido se generó cuando el cliente todavía no tenía código de gestión.
+        app(IntegrationOutbox::class)->order($order, 'order.created');
+        $this->assertNull(IntegrationOutboxEvent::firstOrFail()->payload['cliente']['cod_cliente']);
+
+        $this->actingAs(User::factory()->create(['role' => 'admin', 'is_active' => true]))
+            ->patch("/admin/zona-clientes/clientes/{$client->id}", [
+                'name' => $client->name, 'email' => $client->email, 'discount_percent' => 0,
+                'approval_status' => 'approved', 'external_client_id' => '1737',
+            ])->assertSessionHasNoErrors();
+
+        $events = $this->withToken('integration-test-token')->getJson('/api/v1/integration/events')->assertOk();
+        $events->assertJsonPath('data.0.type', 'order.created')
+            ->assertJsonPath('data.0.payload.cliente.cod_cliente', '1737')
+            ->assertJsonPath('data.1.type', 'client.updated')
+            ->assertJsonPath('data.1.payload.cod_cliente', '1737');
+
+        $this->withToken('integration-test-token')
+            ->patchJson('/api/v1/integration/orders/FC-20261222-00001', ['status' => 'processing'])
+            ->assertOk()
+            ->assertJsonPath('cliente.cod_cliente', '1737')
+            ->assertJsonPath('cliente.web_id', $client->id)
+            ->assertJsonPath('cliente.email', 'compras@example.com');
+    }
+
     private function variant(string $code): ProductVariant
     {
         $category = Category::create(['name' => 'Pruebas API', 'slug' => 'pruebas-api', 'is_active' => true]);

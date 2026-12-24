@@ -10,10 +10,12 @@ use App\Models\IntegrationOutboxEvent;
 use App\Models\IntegrationSyncRequest;
 use App\Models\ProductVariant;
 use App\Models\User;
+use App\Services\IntegrationOutbox;
 use Carbon\Carbon;
 use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
@@ -332,6 +334,8 @@ class LegacyIntegrationController extends Controller
             ->limit($limit)
             ->get();
 
+        $payloads = $this->withCurrentClientCodes($events);
+
         return response()->json([
             'data' => $events->map(fn (IntegrationOutboxEvent $event) => [
                 'id' => $event->id,
@@ -340,7 +344,7 @@ class LegacyIntegrationController extends Controller
                 'aggregate_type' => $event->aggregate_type,
                 'aggregate_id' => $event->aggregate_id,
                 'occurred_at' => $event->occurred_at->toIso8601String(),
-                'payload' => $event->payload,
+                'payload' => $payloads[$event->id],
             ])->values(),
             'next_after_id' => $events->last()?->id,
             'has_more' => $events->count() === $limit,
@@ -362,7 +366,31 @@ class LegacyIntegrationController extends Controller
         return response()->json(['ok' => true, 'acknowledged' => $updated]);
     }
 
-    public function updateOrder(Request $request, ClientOrder $clientOrder): JsonResponse
+    /**
+     * Un evento guarda el cliente tal como estaba al generarse. Si en ese momento aún no
+     * tenía código de gestión y se lo cargaron después, se entrega el código vigente.
+     */
+    private function withCurrentClientCodes(Collection $events): array
+    {
+        $paths = ['order' => ['cliente.cod_cliente', 'cliente.web_id'], 'client' => ['cod_cliente', 'web_id']];
+        $missing = $events->filter(fn ($event) => isset($paths[$event->aggregate_type])
+            && blank(data_get($event->payload, $paths[$event->aggregate_type][0])))->keyBy('id');
+        $codes = User::with('integrationClient')
+            ->whereIn('id', $missing->map(fn ($event) => data_get($event->payload, $paths[$event->aggregate_type][1]))->filter())
+            ->get()->mapWithKeys(fn (User $user) => [$user->id => $user->managementCode()]);
+
+        return $events->mapWithKeys(function (IntegrationOutboxEvent $event) use ($missing, $paths, $codes) {
+            $payload = $event->payload;
+            if ($missing->has($event->getKey())) {
+                [$codePath, $idPath] = $paths[$event->aggregate_type];
+                data_set($payload, $codePath, $codes[data_get($payload, $idPath)] ?? null);
+            }
+
+            return [$event->id => $payload];
+        })->all();
+    }
+
+    public function updateOrder(Request $request, ClientOrder $clientOrder, IntegrationOutbox $outbox): JsonResponse
     {
         $data = $request->validate([
             'status' => ['required', Rule::in(['received', 'processing', 'quoted', 'completed', 'cancelled'])],
@@ -381,6 +409,7 @@ class LegacyIntegrationController extends Controller
             'estado' => $clientOrder->status,
             'fecha_entrega' => $clientOrder->delivery_date?->format('Y-m-d'),
             'sincronizado_en' => $clientOrder->integration_synced_at?->toIso8601String(),
+            'cliente' => $outbox->orderClient($clientOrder),
         ]);
     }
 

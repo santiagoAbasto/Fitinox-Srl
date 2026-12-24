@@ -17,7 +17,7 @@ class IntegrationOutbox
 
         return $this->capture($eventType, 'client', $user->id, [
             'web_id' => $user->id,
-            'cod_cliente' => $user->external_client_id ?? $user->integrationClient?->external_code,
+            'cod_cliente' => $user->managementCode(),
             'nombre' => $user->name,
             'razon_social' => $user->company,
             'email' => $user->email,
@@ -46,13 +46,7 @@ class IntegrationOutbox
             'referencia_sistema' => $order->external_reference,
             'estado' => $order->status,
             'fecha_entrega' => $order->delivery_date?->format('Y-m-d'),
-            'cliente' => [
-                'web_id' => $order->user_id,
-                'cod_cliente' => $order->user?->external_client_id ?? $order->user?->integrationClient?->external_code,
-                'razon_social' => $order->user?->company,
-                'email' => $order->user?->email,
-                'Nro_documento' => $order->user?->tax_id,
-            ],
+            'cliente' => $this->orderClient($order),
             'subtotal' => $order->subtotal,
             'descuento_total' => $order->discount_total,
             'total' => $order->total,
@@ -74,6 +68,19 @@ class IntegrationOutbox
                 'total_linea' => $item->line_total,
             ])->values()->all(),
         ]);
+    }
+
+    public function orderClient(ClientOrder $order): array
+    {
+        $order->loadMissing('user.integrationClient');
+
+        return [
+            'web_id' => $order->user_id,
+            'cod_cliente' => $order->user?->managementCode(),
+            'razon_social' => $order->user?->company,
+            'email' => $order->user?->email,
+            'Nro_documento' => $order->user?->tax_id,
+        ];
     }
 
     public function quote(QuoteRequest $quote, string $eventType = 'quote.created'): ?IntegrationOutboxEvent

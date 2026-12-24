@@ -313,7 +313,7 @@ class OpenApiDocumentationController extends Controller
                         'aggregate_type' => ['type' => 'string', 'example' => 'order'],
                         'aggregate_id' => ['type' => 'string', 'example' => 'FC-20260907-00001'],
                         'occurred_at' => ['type' => 'string', 'format' => 'date-time'],
-                        'payload' => ['type' => 'object', 'additionalProperties' => true],
+                        'payload' => ['type' => 'object', 'additionalProperties' => true, 'description' => 'En pedidos, payload.cliente.cod_cliente trae el código de gestión vigente del cliente.'],
                     ]]],
                     'next_after_id' => ['type' => ['integer', 'null']],
                     'has_more' => ['type' => 'boolean'],
@@ -337,6 +337,13 @@ class OpenApiDocumentationController extends Controller
                     'estado' => ['type' => 'string'],
                     'fecha_entrega' => ['type' => ['string', 'null'], 'format' => 'date'],
                     'sincronizado_en' => ['type' => ['string', 'null'], 'format' => 'date-time'],
+                    'cliente' => ['type' => 'object', 'description' => 'Cliente web del pedido. cod_cliente es su código en el sistema de gestión (null si todavía no se lo asignaron).', 'properties' => [
+                        'web_id' => ['type' => 'integer'],
+                        'cod_cliente' => ['type' => ['string', 'null'], 'example' => '1737'],
+                        'razon_social' => ['type' => ['string', 'null']],
+                        'email' => ['type' => 'string'],
+                        'Nro_documento' => ['type' => ['string', 'null']],
+                    ]],
                 ],
             ],
             'Error' => [

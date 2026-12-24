@@ -175,6 +175,28 @@ Ejemplo:
 
 Estados permitidos: `received`, `processing`, `quoted`, `completed`, `cancelled`.
 
+La respuesta incluye el cliente del pedido, con su código del sistema de gestión:
+
+```json
+{
+  "ok": true,
+  "numero_web": "FC-20261222-00001",
+  "referencia_sistema": "PV-15468",
+  "estado": "processing",
+  "fecha_entrega": "2026-09-12",
+  "sincronizado_en": "2026-12-22T15:30:00-03:00",
+  "cliente": {
+    "web_id": 42,
+    "cod_cliente": "1737",
+    "razon_social": "Empresa S.A.",
+    "email": "compras@empresa.com",
+    "Nro_documento": "30-12345678-9"
+  }
+}
+```
+
+`cod_cliente` es el código que administración carga al aprobar al cliente (o el recibido por `/clients/upsert`). Viene `null` solo si el cliente todavía no tiene código asignado. Los eventos `order.created` y `order.updated` traen el mismo dato en `payload.cliente.cod_cliente`, y un evento pendiente muestra el código vigente aunque se haya asignado después del pedido.
+
 Esta llamada actualiza la web y no vuelve a generar un evento, para evitar un bucle entre ambos sistemas.
 
 ## Errores y comportamiento esperado

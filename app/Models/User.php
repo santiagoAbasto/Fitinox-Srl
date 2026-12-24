@@ -43,6 +43,12 @@ class User extends Authenticatable
         return $this->hasOne(IntegrationClient::class);
     }
 
+    // Código del cliente en el sistema de gestión: el cargado en el panel o, si falta, el recibido por la API.
+    public function managementCode(): ?string
+    {
+        return $this->external_client_id ?? $this->integrationClient?->external_code;
+    }
+
     public function isSuperAdmin(): bool
     {
         return $this->role === 'super_admin';
