@@ -4,9 +4,9 @@
 
 La API está publicada y validada en producción.
 
-- Documentación Swagger: `https://fitinox.osole.com.ar/integracion/api`
-- Especificación OpenAPI 3.1: `https://fitinox.osole.com.ar/api/openapi.json`
-- Base URL: `https://fitinox.osole.com.ar/api/v1/integration`
+- Documentación Swagger: `https://fittinox.com.ar/integracion/api`
+- Especificación OpenAPI 3.1: `https://fittinox.com.ar/api/openapi.json`
+- Base URL: `https://fittinox.com.ar/api/v1/integration`
 - Zona horaria operativa: Argentina, UTC−03:00. Enviar fechas ISO 8601 con offset, por ejemplo: `2026-09-07T12:01:44-03:00`.
 
 ## Autenticación

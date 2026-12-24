@@ -14,9 +14,9 @@ La integración es bidireccional:
 
 | Recurso | URL de producción |
 | --- | --- |
-| Swagger / documentación interactiva | `https://fitinox.osole.com.ar/integracion/api` |
-| Contrato OpenAPI 3.1 | `https://fitinox.osole.com.ar/api/openapi.json` |
-| Base de la API | `https://fitinox.osole.com.ar/api/v1/integration` |
+| Swagger / documentación interactiva | `https://fittinox.com.ar/integracion/api` |
+| Contrato OpenAPI 3.1 | `https://fittinox.com.ar/api/openapi.json` |
+| Base de la API | `https://fittinox.com.ar/api/v1/integration` |
 | Prueba de conexión | `GET /health` |
 
 Swagger permite revisar campos, respuestas y ejemplos, y probar una llamada con el token desde **Authorize**. El navegador no guarda el token al recargar la pantalla.
@@ -60,7 +60,7 @@ Con el token recibido, probar:
 
 ```bash
 curl -H "Authorization: Bearer TOKEN_PRIVADO" \
-  https://fitinox.osole.com.ar/api/v1/integration/health
+  https://fittinox.com.ar/api/v1/integration/health
 ```
 
 Respuesta esperada:

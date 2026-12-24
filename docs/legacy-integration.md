@@ -22,13 +22,13 @@ Nunca incluir este token en el programa cliente, repositorios, capturas o correo
 
 La URL base de producción es:
 
-    https://fitinox.osole.com.ar/api/v1/integration
+    https://fittinox.com.ar/api/v1/integration
 
 ## Documentación interactiva
 
 La documentación OpenAPI 3.1 se publica en:
 
-    https://fitinox.osole.com.ar/integracion/api
+    https://fittinox.com.ar/integracion/api
 
 Desde esa pantalla se puede revisar el contrato, descargar la especificación y probar ejemplos en un entorno autorizado. El token nunca queda guardado en el navegador.
 

@@ -233,7 +233,7 @@ Pruebas unitarias y feature sobre sanitización HTML, headers, roles, búsquedas
 ./vendor/bin/phpunit --do-not-cache-result
 ```
 
-Registro de la versión anterior de este README: 48 pruebas y 277 aserciones aprobadas el 8 de septiembre de 2026; no se volvió a ejecutar para este cambio. No hay pruebas E2E de navegador, de carga, análisis estático ni pipeline CI versionados.
+Última ejecución: 76 pruebas y 460 aserciones aprobadas el 24 de diciembre de 2026 con PHP 8.4 (`php artisan test`). Con PHP 8.6 una prueba falla por una incompatibilidad de `ArraySessionHandler` en vendor, ajena al proyecto. No hay pruebas E2E de navegador, de carga, análisis estático ni pipeline CI versionados.
 
 <img src="docs/readme/divider.svg" alt="" width="100%">
 
@@ -249,9 +249,9 @@ Antes de un despliegue público: revisar el seeder, que contiene datos de arranq
 
 ## <img src="docs/readme/ic-estado.svg" width="24" height="24" alt=""> Estado y pendientes
 
-- **Estado:** aplicación funcional con pruebas, migraciones, documentación de producción y plantillas de despliegue. Verificación local confirmada en la versión anterior del README.
-- **Último commit:** 2026-11-11, `docs: refresh project documentation and ignore deploy outputs`, en el historial local.
-- **Producción:** no verificado desde el repositorio.
+- **Estado:** aplicación en producción con pruebas, migraciones, documentación de producción y plantillas de despliegue.
+- **Producción:** https://fittinox.com.ar (también responde en `www`). Se publica subiendo los archivos cambiados y `public/build/` por el administrador de archivos de cPanel; no hay terminal.
+- **Historial:** ver `git log` en `main`.
 - **Pendientes:** reemplazar datos de arranque antes de publicar; endurecer la CSP quitando `unsafe-inline`; cola de base de datos con worker en el entorno real.
 
 <img src="docs/readme/divider.svg" alt="" width="100%">
